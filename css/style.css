@@ -359,6 +359,18 @@ strong {
     background: var(--cream);
 }
 
+/* phones: cream also above the header, under the status bar and browser bar,
+   so the page never shows through there while scrolling */
+.site-header::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    background: var(--cream);
+}
+
 .nav {
     display: flex;
     align-items: center;
@@ -2262,11 +2274,13 @@ dialog::backdrop {
         gap: 0;
     }
 
+    /* each slide is the full width, the logo card sits in its centre */
     .partner {
         justify-self: center;
         width: 256px;
         height: 134px;
-        margin: 8px 0;
+        margin: 8px auto;
+        scroll-snap-align: center;
         padding: 16px;
     }
 
