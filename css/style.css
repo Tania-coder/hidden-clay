@@ -904,13 +904,9 @@ main {
     font-weight: 400;
 }
 
-.event-btn:hover strong {
-    text-decoration: underline;
-}
 
-.event-btn.is-ended {
-    opacity: 0.5;
-}
+
+
 
 .quiet-day {
     display: flex;
