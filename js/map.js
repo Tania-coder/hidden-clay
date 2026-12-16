@@ -34,6 +34,15 @@ const places = {
 
 const modeNames = { walk: "Walk", bike: "Bike", bus: "Bus", car: "Car" };
 
+// the route starts at Aarhus H (main station), the times above are from there
+const start = { lat: 56.15030, lng: 10.20450 };
+
+// free route service from OpenStreetMap (bus uses the road network)
+const profiles = { walk: "routed-foot", bike: "routed-bike", bus: "routed-car", car: "routed-car" };
+
+// mode names for the map app links
+const appModes = { walk: "walking", bike: "bicycling", bus: "transit", car: "driving" };
+
 // light grey map tiles from Esri
 function addTiles(map) {
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
@@ -94,21 +103,80 @@ if (homeMapBox) {
     const routeModes = document.getElementById("route-modes");
     const legendButtons = document.querySelectorAll(".legend-btn");
 
+    // line of the route and the "You are here" pin
+    let routeLine = null;
+    let chosenMode = "walk";
+    const startPin = L.marker([start.lat, start.lng], {
+        icon: L.divIcon({ className: "", html: '<span class="start-pin"></span>', iconSize: [14, 14], iconAnchor: [7, 7] }),
+        title: "Aarhus H"
+    });
+
+    // ask the route service for the way there and draw it on the map
+    function drawRoute(key, mode) {
+        const place = places[key];
+        if (routeLine) {
+            routeLine.remove();
+        }
+        // a straight line first, so something is shown at once
+        routeLine = L.polyline([[start.lat, start.lng], [place.lat, place.lng]], { className: "route-line is-loading" }).addTo(homeMap);
+        startPin.addTo(homeMap).bindTooltip(t("You are here"), { permanent: true, direction: "right", offset: [10, 0], className: "start-label" });
+        homeMap.fitBounds([[start.lat, start.lng], [place.lat, place.lng]], { padding: [80, 80] });
+
+        const url = "https://routing.openstreetmap.de/" + profiles[mode] + "/route/v1/driving/" +
+            start.lng + "," + start.lat + ";" + place.lng + "," + place.lat + "?overview=full&geometries=geojson";
+        fetch(url)
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                // only draw it if the person has not chosen something else meanwhile
+                if (chosen !== key || chosenMode !== mode || !data.routes) {
+                    return;
+                }
+                const points = data.routes[0].geometry.coordinates.map(function (point) {
+                    return [point[1], point[0]];
+                });
+                routeLine.remove();
+                routeLine = L.polyline(points, { className: "route-line" }).addTo(homeMap);
+                homeMap.fitBounds(routeLine.getBounds(), { padding: [80, 80] });
+            })
+            .catch(function () {
+                // no internet or the service is down: the straight line stays
+            });
+    }
+
+    // one card per way of travelling, the chosen one is dark red
+    function showModes(key) {
+        const place = places[key];
+        routeModes.innerHTML = "";
+        for (const mode in place.routes) {
+            const item = document.createElement("li");
+            item.innerHTML = '<button type="button" aria-pressed="' + (mode === chosenMode) + '">' +
+                '<span class="icon i-' + mode + '"></span><strong>' + place.routes[mode][0] + "</strong><small>" +
+                place.routes[mode][1] + '</small><span class="visually-hidden">' + t(modeNames[mode]) + "</span></button>";
+            item.querySelector("button").addEventListener("click", function () {
+                chosenMode = mode;
+                showModes(key);
+                drawRoute(key, mode);
+            });
+            routeModes.appendChild(item);
+        }
+    }
+
     // the chosen place: big name, buttons and the 4 ways to get there
     function showRoute(key) {
+        const sameBefore = chosen === key;
         chosen = key;
         const place = places[key];
 
         routePlace.textContent = place.name;
         routePlace.hidden = false;
         routeActions.hidden = false;
-
-        routeModes.innerHTML = "";
-        for (const mode in place.routes) {
-            routeModes.innerHTML += '<li><span class="icon i-' + mode + '"></span><strong>' + place.routes[mode][0] +
-                '</strong><small>' + place.routes[mode][1] + '</small><span class="visually-hidden">' + t(modeNames[mode]) + "</span></li>";
-        }
         routeModes.hidden = false;
+        showModes(key);
+        if (!sameBefore) {
+            drawRoute(key, chosenMode);
+        }
 
         legendButtons.forEach(function (button) {
             button.setAttribute("aria-pressed", button.dataset.place === key ? "true" : "false");
@@ -121,6 +189,11 @@ if (homeMapBox) {
     // back to the map with all three places
     function hideRoute() {
         chosen = null;
+        if (routeLine) {
+            routeLine.remove();
+        }
+        startPin.remove();
+        homeMap.fitBounds(bounds, { paddingTopLeft: [260, 60], paddingBottomRight: [60, 60] });
         routePlace.hidden = true;
         routeActions.hidden = true;
         routeModes.hidden = true;
@@ -145,7 +218,7 @@ if (homeMapBox) {
         const place = places[chosen];
         const target = place.lat + "," + place.lng;
         document.getElementById("route-kicker").textContent = t("Route to " + place.name);
-        document.getElementById("route-google").href = "https://www.google.com/maps/dir/?api=1&destination=" + target;
+        document.getElementById("route-google").href = "https://www.google.com/maps/dir/?api=1&destination=" + target + "&travelmode=" + appModes[chosenMode];
         document.getElementById("route-apple").href = "https://maps.apple.com/?daddr=" + target;
         document.getElementById("route-osm").href = "https://www.openstreetmap.org/?mlat=" + place.lat + "&mlon=" + place.lng + "#map=17/" + place.lat + "/" + place.lng;
         document.getElementById("route-dialog").showModal();
@@ -160,6 +233,7 @@ if (homeMapBox) {
         }
         if (chosen) {
             showRoute(chosen);
+            startPin.setTooltipContent(t("You are here"));
         }
     });
 }
