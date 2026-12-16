@@ -127,8 +127,8 @@ ol {
 }
 
 .section {
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-top: 48px;
+    padding-bottom: 48px;
 }
 
 .kicker {
@@ -494,8 +494,8 @@ main {
 }
 
 .intro {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 32px;
+    padding-bottom: 32px;
 }
 
 .intro p {
@@ -522,7 +522,7 @@ main {
 .place-stack {
     display: grid;
     gap: 24px;
-    padding-bottom: 64px;
+    padding-bottom: 48px;
 }
 
 /* the whole card is a link */
@@ -2197,8 +2197,8 @@ dialog::backdrop {
     }
 
     .section {
-        padding-top: 96px;
-        padding-bottom: 96px;
+        padding-top: 64px;
+        padding-bottom: 64px;
     }
 
     h2 {
@@ -2254,8 +2254,8 @@ dialog::backdrop {
     }
 
     .intro {
-        padding-top: 72px;
-        padding-bottom: 96px;
+        padding-top: 56px;
+        padding-bottom: 56px;
     }
 
     .intro p {
@@ -2264,8 +2264,8 @@ dialog::backdrop {
 
     /* cards stack on top of each other while scrolling */
     .place-stack {
-        gap: 120px;
-        padding-bottom: 120px;
+        gap: 64px;
+        padding-bottom: 64px;
     }
 
     .place-card {
