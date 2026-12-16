@@ -2242,7 +2242,7 @@ dialog::backdrop {
 
     /* hero: "Hidden … tagline … Clay" in one row */
     .hero {
-        padding: 56px 0 104px;
+        padding: 54px 0 55px;
     }
 
     .hero h1 {
