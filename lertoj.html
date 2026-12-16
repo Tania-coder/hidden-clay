@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Buy handmade ceramics from the makers at Lertøj, a shop run by Aarhus ceramicists since 1972.">
+    <title>Lertøj – Hidden Clay</title>
+    <link rel="icon" href="images/favicon.ico">
+    <!-- fonts: Geist for headings, Inter for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Leaflet: library for the interactive map -->
+    <link rel="stylesheet" href="css/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="has-reveal" data-place="lertoj">
+    <!-- Header start -->
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main">
+            <a class="brand" href="index.html">Hidden Clay</a>
+            <ul class="nav-links">
+                <li><a href="lertoj.html" aria-current="page">Lertøj</a></li>
+                <li><a href="creative-space.html">Creative Space</a></li>
+                <li><a href="ukh.html">UKH</a></li>
+                <li><a href="index.html#map">Map</a></li>
+                <li><a href="index.html#events">Events</a></li>
+            </ul>
+            <div class="nav-right">
+                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+            </div>
+            <button class="burger" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+                <span class="icon i-menu"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- menu for phones, opened by the burger button -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="nav">
+            <a class="brand" href="index.html">Hidden Clay</a>
+            <div class="mobile-menu-top">
+                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <button class="burger menu-close" type="button" aria-label="Close menu">
+                    <span class="icon i-x"></span>
+                </button>
+            </div>
+        </div>
+        <ul>
+            <li><a href="lertoj.html">Lertøj</a></li>
+            <li><a href="creative-space.html">Creative Space</a></li>
+            <li><a href="ukh.html">UKH</a></li>
+            <li><a href="index.html#map">Map</a></li>
+            <li><a href="index.html#events">Events</a></li>
+        </ul>
+    </div>
+    <!-- Header end -->
+
+    <main>
+        <!-- Place hero start -->
+        <section class="place-hero">
+            <img src="images/places/lertoj-hero.jpg" alt="Shelves of handmade cups at Lertøj">
+            <div class="container">
+                <h1>Lertøj</h1>
+                <button class="btn btn-light" type="button" data-open="find-dialog">Find the shop</button>
+            </div>
+        </section>
+        <!-- Place hero end -->
+
+        <!-- Tab bar start -->
+        <div class="tab-bar">
+            <div class="container">
+                <nav class="tabs" role="tablist" aria-label="Lertøj sections">
+                    <a href="#overview" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</a>
+                    <a href="#how" role="tab" id="tab-how" aria-controls="how" aria-selected="false">How it works</a>
+                    <a href="#price" role="tab" id="tab-price" aria-controls="price" aria-selected="false">Price</a>
+                    <a href="#visit" role="tab" id="tab-visit" aria-controls="visit" aria-selected="false">Visit info</a>
+                    <a href="#reviews" role="tab" id="tab-reviews" aria-controls="reviews" aria-selected="false">Reviews</a>
+                </nav>
+                <button class="btn btn-light" type="button" data-open="find-dialog">Find the shop</button>
+            </div>
+        </div>
+        <!-- Tab bar end -->
+
+        <!-- Overview start -->
+        <section class="tab-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="container">
+                <h2 class="hook">The person selling you the cup might be the one who made it</h2>
+                <ul class="overview-facts">
+                    <li><strong>Since 1972</strong><span>Run by Aarhus ceramicists, who take turns at the counter</span></li>
+                    <li><strong>Handmade</strong><span>Every piece comes from their own workshops</span></li>
+                    <li><strong>Latin Quarter</strong><span>A short walk from Creative Space</span></li>
+                </ul>
+                <div class="photo-grid">
+                    <img src="images/places/lertoj-shop.jpg" alt="Inside the Lertøj shop">
+                    <img src="images/places/lertoj-shelves.jpg" alt="Shelves of bowls">
+                    <img src="images/places/lertoj-cups.jpg" alt="Handmade cups">
+                    <img src="images/places/lertoj-counter.jpg" alt="The shop counter">
+                </div>
+            </div>
+        </section>
+        <!-- Overview end -->
+
+        <!-- How it works start -->
+        <section class="tab-panel" id="how" role="tabpanel" aria-labelledby="tab-how">
+            <div class="container">
+                <h2 class="panel-title">How a visit works</h2>
+                <ol class="steps">
+                    <li class="step">
+                        <h3>Walk in</h3>
+                        <p>No booking. Look for the Borgporten arcade.</p>
+                    </li>
+                    <li class="step">
+                        <h3>Look and hold</h3>
+                        <p>New pieces every week. Take your time.</p>
+                    </li>
+                    <li><img class="step-photo" src="images/places/lertoj-shop.jpg" alt="Inside the Lertøj shop"></li>
+                    <li class="step">
+                        <h3>Ask the maker</h3>
+                        <p>One of the makers is usually in.</p>
+                    </li>
+                    <li class="step">
+                        <h3>Take it home</h3>
+                        <p>Pay at the counter.</p>
+                    </li>
+                    <li class="good-to-know">
+                        <h3>Good to know</h3>
+                        <ul>
+                            <li>Closed on public holidays, incl. 25–26 December.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+        <!-- How it works end -->
+
+        <!-- Price start -->
+        <section class="tab-panel" id="price" role="tabpanel" aria-labelledby="tab-price">
+            <div class="container price">
+                <div>
+                    <h2>Priced per piece</h2>
+                    <p class="price-sub">Everyday cups to one-off vases.</p>
+                </div>
+                <div>
+                    <div class="price-list">
+                        <h3>With every piece</h3>
+                        <ul>
+                            <li><span class="icon i-check"></span>Handmade by the makers</li>
+                            <li><span class="icon i-check"></span>Advice from the maker</li>
+                            <li><span class="icon i-check"></span>30-day returns</li>
+                            <li><span class="icon i-check"></span>Exchanges</li>
+                        </ul>
+                    </div>
+                    <div class="price-list">
+                        <h3>Good to check</h3>
+                        <ul>
+                            <li><span class="icon i-plus"></span>Maybe no MobilePay. Bring a card.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Price end -->
+
+        <!-- Visit info start -->
+        <section class="tab-panel" id="visit" role="tabpanel" aria-labelledby="tab-visit">
+            <div class="container visit">
+                <div>
+                    <h2 class="panel-title">Hours and address</h2>
+                    <table class="hours" id="hours">
+                        <caption class="visually-hidden">Opening hours</caption>
+                        <tr data-day="0"><th scope="row">Mon</th><td>11–17.30</td></tr>
+                        <tr data-day="1"><th scope="row">Tue</th><td>11–17.30</td></tr>
+                        <tr data-day="2"><th scope="row">Wed</th><td>11–17.30</td></tr>
+                        <tr data-day="3"><th scope="row">Thu</th><td>11–17.30</td></tr>
+                        <tr data-day="4"><th scope="row">Fri</th><td>11–17.30</td></tr>
+                        <tr data-day="5"><th scope="row">Sat</th><td>11–14 · plan the shop first</td></tr>
+                        <tr data-day="6"><th scope="row">Sun</th><td>Closed</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="map" id="place-map" role="region" aria-label="Map of Lertøj"></div>
+                    <p class="address">Badstuegade 4, 8000 Aarhus C</p>
+                    <div class="contact-icons">
+                        <a href="tel:+4550157750" aria-label="Call Lertøj"><span class="icon i-phone"></span></a>
+                        <a href="https://www.facebook.com/lertoejaarhus" target="_blank" rel="noopener" aria-label="Lertøj on Facebook"><span class="icon i-facebook"></span></a>
+                        <a href="https://m.me/lertoejaarhus" target="_blank" rel="noopener" aria-label="Message Lertøj on Messenger"><span class="icon i-messenger"></span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Visit info end -->
+
+        <!-- Reviews start -->
+        <section class="tab-panel" id="reviews" role="tabpanel" aria-labelledby="tab-reviews">
+            <div class="container reviews">
+                <div>
+                    <h2 class="panel-title">What visitors say</h2>
+                    <p class="rating">4.8</p>
+                </div>
+                <div class="quotes">
+                    <blockquote>
+                        <p>“Very talented danish artists”</p>
+                        <footer>★★★★★ · 2024</footer>
+                    </blockquote>
+                    <blockquote>
+                        <p>“Tasteful handmade ceramics”</p>
+                        <footer>★★★★★ · 2024</footer>
+                    </blockquote>
+                    <blockquote>
+                        <p>“They do not accept MobilePay”</p>
+                        <footer>★★★★☆ · 2026</footer>
+                    </blockquote>
+                    <a class="google-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lert%C3%B8j+Badstuegade+4+Aarhus" target="_blank" rel="noopener">Google · 9 reviews →</a>
+                </div>
+            </div>
+        </section>
+        <!-- Reviews end -->
+
+        <div class="back-home">
+            <a class="btn btn-back" href="index.html">Back to home</a>
+        </div>
+    </main>
+
+    <!-- Footer start -->
+    <footer class="site-footer">
+        <div class="container footer-contacts">
+            <div>
+                <h3>Lertøj</h3>
+                <ul>
+                    <li><a href="tel:+4550157750"><span class="icon i-phone"></span>+45 50 15 77 50</a></li>
+                    <li><a href="https://www.facebook.com/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Butik/galleri LERTØJ</a></li>
+                    <li><a href="https://m.me/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-messenger"></span>Messenger</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Creative Space</h3>
+                <ul>
+                    <li><a href="tel:+4533790073"><span class="icon i-phone"></span>+45 33 79 00 73</a></li>
+                    <li><a href="mailto:aarhus@creative-space.dk"><span class="icon i-mail"></span>aarhus@creative-space.dk</a></li>
+                    <li><a href="https://www.instagram.com/creativespacedk/" target="_blank" rel="noopener"><span class="icon i-instagram"></span>@creativespacedk</a></li>
+                    <li><a href="https://www.facebook.com/creativespace.dk" target="_blank" rel="noopener"><span class="icon i-facebook"></span>creativespace.dk</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>UKH Ceramics</h3>
+                <ul>
+                    <li><a href="tel:+4541874544"><span class="icon i-phone"></span>+45 41 87 45 44</a></li>
+                    <li><a href="mailto:ukhkeramik@gmail.com"><span class="icon i-mail"></span>ukhkeramik@gmail.com</a></li>
+                    <li><a href="https://www.ungdomskulturhuset.com/ceramics" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Facebook group</a></li>
+                    <li><a href="https://discord.gg/epgYbuBUx9" target="_blank" rel="noopener"><span class="icon i-discord"></span>Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-name" aria-hidden="true">HIDDEN CLAY</p>
+        <p class="footer-small">Student exam project, Multimedia Design, Business Academy Aarhus, 2026</p>
+    </footer>
+    <!-- Footer end -->
+
+    <!-- Come by the shop window start -->
+    <dialog class="booking-dialog" id="find-dialog" aria-labelledby="find-dialog-title">
+        <div class="booking">
+            <img class="booking-photo" src="images/places/lertoj-shop.jpg" alt="">
+            <div class="booking-panel">
+                <div>
+                    <button class="btn btn-back dialog-cancel" type="button">Back</button>
+                </div>
+                <p class="kicker">Find the shop · Lertøj</p>
+                <h2 id="find-dialog-title">Come by the shop</h2>
+                <div class="booking-step">
+                    <p class="big-line">Badstuegade 4</p>
+                    <dl class="facts">
+                        <div><dt>Booking</dt><dd>Not needed, just walk in</dd></div>
+                        <div><dt>Weekdays</dt><dd>Mon–Fri 11–17.30</dd></div>
+                        <div><dt>Saturday</dt><dd>11–14</dd></div>
+                        <div><dt>At the counter</dt><dd>One of seven ceramicists</dd></div>
+                    </dl>
+                    <div class="btn-row">
+                        <button class="btn btn-outline dialog-cancel" type="button" data-tab="visit">See opening hours</button>
+                        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=56.15790,10.20793&amp;travelmode=walking" target="_blank" rel="noopener">Show the route</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <!-- Come by the shop window end -->
+
+    <!-- Scripts start -->
+    <script src="js/leaflet.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/map.js"></script>
+    <!-- Scripts end -->
+</body>
+
+</html>

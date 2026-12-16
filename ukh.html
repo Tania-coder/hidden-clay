@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shape your own clay at the open ceramics workshop in Ungdomskulturhuset Aarhus. 40 DKK a day, ages 15–30.">
+    <title>UKH Ceramics – Hidden Clay</title>
+    <link rel="icon" href="images/favicon.ico">
+    <!-- fonts: Geist for headings, Inter for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Leaflet: library for the interactive map -->
+    <link rel="stylesheet" href="css/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="has-reveal" data-place="ukh">
+    <!-- Header start -->
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main">
+            <a class="brand" href="index.html">Hidden Clay</a>
+            <ul class="nav-links">
+                <li><a href="lertoj.html">Lertøj</a></li>
+                <li><a href="creative-space.html">Creative Space</a></li>
+                <li><a href="ukh.html" aria-current="page">UKH</a></li>
+                <li><a href="index.html#map">Map</a></li>
+                <li><a href="index.html#events">Events</a></li>
+            </ul>
+            <div class="nav-right">
+                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+            </div>
+            <button class="burger" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+                <span class="icon i-menu"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- menu for phones, opened by the burger button -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="nav">
+            <a class="brand" href="index.html">Hidden Clay</a>
+            <div class="mobile-menu-top">
+                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <button class="burger menu-close" type="button" aria-label="Close menu">
+                    <span class="icon i-x"></span>
+                </button>
+            </div>
+        </div>
+        <ul>
+            <li><a href="lertoj.html">Lertøj</a></li>
+            <li><a href="creative-space.html">Creative Space</a></li>
+            <li><a href="ukh.html">UKH</a></li>
+            <li><a href="index.html#map">Map</a></li>
+            <li><a href="index.html#events">Events</a></li>
+        </ul>
+    </div>
+    <!-- Header end -->
+
+    <main>
+        <!-- Place hero start -->
+        <section class="place-hero">
+            <img src="images/places/ukh-hero.jpg" alt="Hands shaping clay on a pottery wheel">
+            <div class="container">
+                <h1>UKH</h1>
+                <button class="btn btn-light" type="button" data-open="call-dialog">Call to book a wheel</button>
+            </div>
+        </section>
+        <!-- Place hero end -->
+
+        <!-- Tab bar start -->
+        <div class="tab-bar">
+            <div class="container">
+                <nav class="tabs" role="tablist" aria-label="UKH sections">
+                    <a href="#overview" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</a>
+                    <a href="#how" role="tab" id="tab-how" aria-controls="how" aria-selected="false">How it works</a>
+                    <a href="#price" role="tab" id="tab-price" aria-controls="price" aria-selected="false">Price</a>
+                    <a href="#visit" role="tab" id="tab-visit" aria-controls="visit" aria-selected="false">Visit info</a>
+                    <a href="#reviews" role="tab" id="tab-reviews" aria-controls="reviews" aria-selected="false">Reviews</a>
+                </nav>
+                <button class="btn btn-light" type="button" data-open="call-dialog">Call to book a wheel</button>
+            </div>
+        </div>
+        <!-- Tab bar end -->
+
+        <!-- Overview start -->
+        <section class="tab-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="container">
+                <h2 class="hook">No teacher at the door. Just clay, wheels and the people who use them</h2>
+                <ul class="overview-facts">
+                    <li><strong>Self-run</strong><span>Everyone shares the tools and cleans up</span></li>
+                    <li><strong>Drop in</strong><span>Tables first come, first served. Wheels by booked slot</span></li>
+                    <li><strong>Kiln photos</strong><span>Fired work is posted in the Facebook group</span></li>
+                </ul>
+                <div class="photo-grid">
+                    <img src="images/places/ukh-wheel.jpg" alt="A pottery wheel in the workshop">
+                    <img src="images/places/ukh-hands.jpg" alt="Hands in wet clay">
+                    <img src="images/places/ukh-workshop.jpg" alt="The shared workshop room">
+                    <img src="images/places/ukh-pots.jpg" alt="Fired pots on a shelf">
+                </div>
+            </div>
+        </section>
+        <!-- Overview end -->
+
+        <!-- How it works start -->
+        <section class="tab-panel" id="how" role="tabpanel" aria-labelledby="tab-how">
+            <div class="container">
+                <h2 class="panel-title">How a visit works</h2>
+                <ol class="steps">
+                    <li class="step">
+                        <h3>Take a course</h3>
+                        <p>Optional. A short course teaches the basics.</p>
+                    </li>
+                    <li class="step">
+                        <h3>Pay entry</h3>
+                        <p>For a day or a week, at the front desk.</p>
+                    </li>
+                    <li><img class="step-photo" src="images/places/ukh-clay.jpg" alt="Blocks of clay"></li>
+                    <li class="step">
+                        <h3>Buy clay</h3>
+                        <p>Weighed by the kilo in the workshop.</p>
+                    </li>
+                    <li class="step">
+                        <h3>Make and glaze</h3>
+                        <p>Use the shared tools. Clean up after.</p>
+                    </li>
+                    <li><img class="step-photo" src="images/places/ukh-glaze.jpg" alt="Glazed pieces"></li>
+                    <li class="step">
+                        <h3>Firing</h3>
+                        <p>Ready in 1–3 weeks. Collect within 5.</p>
+                    </li>
+                    <li class="good-to-know">
+                        <h3>Good to know</h3>
+                        <ul>
+                            <li>Wheels: 3-hour slots, given away after 15 min late.</li>
+                            <li>Closed from 18 December for Christmas.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+        <!-- How it works end -->
+
+        <!-- Price start -->
+        <section class="tab-panel" id="price" role="tabpanel" aria-labelledby="tab-price">
+            <div class="container price">
+                <div>
+                    <h2>40 DKK a day</h2>
+                    <p class="price-sub">130 DKK for a week · MobilePay or cash</p>
+                </div>
+                <div>
+                    <div class="price-list">
+                        <h3>Entry gives you</h3>
+                        <ul>
+                            <li><span class="icon i-check"></span>A place at the tables</li>
+                            <li><span class="icon i-check"></span>Tools</li>
+                            <li><span class="icon i-check"></span>Wheels (booked slot)</li>
+                        </ul>
+                    </div>
+                    <div class="price-list">
+                        <h3>You pay for</h3>
+                        <ul>
+                            <li><span class="icon i-plus"></span>Clay, 20 DKK/kg (recycled 10)</li>
+                            <li><span class="icon i-plus"></span>Glaze and firing, by weight</li>
+                            <li><span class="icon i-plus"></span>Course, 350–450 DKK</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Price end -->
+
+        <!-- Visit info start -->
+        <section class="tab-panel" id="visit" role="tabpanel" aria-labelledby="tab-visit">
+            <div class="container visit">
+                <div>
+                    <h2 class="panel-title">Hours and address</h2>
+                    <table class="hours" id="hours">
+                        <caption class="visually-hidden">Opening hours</caption>
+                        <tr data-day="0"><th scope="row">Mon</th><td>9–20.45</td></tr>
+                        <tr data-day="1"><th scope="row">Tue</th><td>10–14.45</td></tr>
+                        <tr data-day="2"><th scope="row">Wed</th><td>9–20.45</td></tr>
+                        <tr data-day="3"><th scope="row">Thu</th><td>9–20.45</td></tr>
+                        <tr data-day="4"><th scope="row">Fri</th><td>12–16.45</td></tr>
+                        <tr data-day="5"><th scope="row">Sat</th><td>Closed</td></tr>
+                        <tr data-day="6"><th scope="row">Sun</th><td>Closed</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="map" id="place-map" role="region" aria-label="Map of UKH"></div>
+                    <p class="address">Grethe Scheuers Allé 5B, 8000 Aarhus</p>
+                    <div class="contact-icons">
+                        <a href="mailto:ukhkeramik@gmail.com" aria-label="Email UKH Ceramics"><span class="icon i-mail"></span></a>
+                        <a href="https://discord.gg/epgYbuBUx9" target="_blank" rel="noopener" aria-label="UKH Ceramics on Discord"><span class="icon i-discord"></span></a>
+                        <a href="https://ungdomskulturhuset.com/ceramics" target="_blank" rel="noopener" aria-label="UKH website"><span class="icon i-globe"></span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Visit info end -->
+
+        <!-- Reviews start -->
+        <section class="tab-panel" id="reviews" role="tabpanel" aria-labelledby="tab-reviews">
+            <div class="container reviews">
+                <div>
+                    <h2 class="panel-title">What visitors say</h2>
+                    <p class="rating">4.6</p>
+                </div>
+                <div class="quotes">
+                    <blockquote>
+                        <p>“Super cheap”</p>
+                        <footer>The low price is what people mention most.</footer>
+                    </blockquote>
+                    <blockquote>
+                        <p>“Meet new people”</p>
+                        <footer>A social place to find others who make things.</footer>
+                    </blockquote>
+                    <blockquote>
+                        <p>“Cosy place”</p>
+                        <footer>A relaxed house to spend an afternoon in.</footer>
+                    </blockquote>
+                    <a class="google-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ungdomskulturhuset+Aarhus" target="_blank" rel="noopener">Google · 88 reviews of the whole youth house →</a>
+                </div>
+            </div>
+        </section>
+        <!-- Reviews end -->
+
+        <div class="back-home">
+            <a class="btn btn-back" href="index.html">Back to home</a>
+        </div>
+    </main>
+
+    <!-- Footer start -->
+    <footer class="site-footer">
+        <div class="container footer-contacts">
+            <div>
+                <h3>Lertøj</h3>
+                <ul>
+                    <li><a href="tel:+4550157750"><span class="icon i-phone"></span>+45 50 15 77 50</a></li>
+                    <li><a href="https://www.facebook.com/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Butik/galleri LERTØJ</a></li>
+                    <li><a href="https://m.me/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-messenger"></span>Messenger</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Creative Space</h3>
+                <ul>
+                    <li><a href="tel:+4533790073"><span class="icon i-phone"></span>+45 33 79 00 73</a></li>
+                    <li><a href="mailto:aarhus@creative-space.dk"><span class="icon i-mail"></span>aarhus@creative-space.dk</a></li>
+                    <li><a href="https://www.instagram.com/creativespacedk/" target="_blank" rel="noopener"><span class="icon i-instagram"></span>@creativespacedk</a></li>
+                    <li><a href="https://www.facebook.com/creativespace.dk" target="_blank" rel="noopener"><span class="icon i-facebook"></span>creativespace.dk</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>UKH Ceramics</h3>
+                <ul>
+                    <li><a href="tel:+4541874544"><span class="icon i-phone"></span>+45 41 87 45 44</a></li>
+                    <li><a href="mailto:ukhkeramik@gmail.com"><span class="icon i-mail"></span>ukhkeramik@gmail.com</a></li>
+                    <li><a href="https://www.ungdomskulturhuset.com/ceramics" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Facebook group</a></li>
+                    <li><a href="https://discord.gg/epgYbuBUx9" target="_blank" rel="noopener"><span class="icon i-discord"></span>Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-name" aria-hidden="true">HIDDEN CLAY</p>
+        <p class="footer-small">Student exam project, Multimedia Design, Business Academy Aarhus, 2026</p>
+    </footer>
+    <!-- Footer end -->
+
+    <!-- Call us for a wheel window start -->
+    <dialog class="booking-dialog" id="call-dialog" aria-labelledby="call-dialog-title">
+        <div class="booking">
+            <img class="booking-photo" src="images/places/ukh-hero.jpg" alt="">
+            <div class="booking-panel">
+                <div>
+                    <button class="btn btn-back dialog-cancel" type="button">Back</button>
+                </div>
+                <p class="kicker">Book a wheel · UKH Ceramics</p>
+                <h2 id="call-dialog-title">Call us for a wheel</h2>
+                <div class="booking-step">
+                    <p class="big-line">+45 41 87 45 44</p>
+                    <dl class="facts">
+                        <div><dt>Wheel slot</dt><dd>3 hours, max 2 a week</dd></div>
+                        <div><dt>Price</dt><dd>40 DKK a day + clay 20 DKK/kg</dd></div>
+                        <div><dt>Where</dt><dd>Grethe Scheuers Allé 5B</dd></div>
+                        <div><dt>No wheel?</dt><dd>Walk in and work at a table</dd></div>
+                    </dl>
+                    <div class="btn-row">
+                        <button class="btn btn-outline dialog-cancel" type="button" data-tab="visit">See opening hours</button>
+                        <a class="btn btn-primary" href="tel:+4541874544">Call +45 41 87 45 44</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <!-- Call us for a wheel window end -->
+
+    <!-- Scripts start -->
+    <script src="js/leaflet.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/map.js"></script>
+    <!-- Scripts end -->
+</body>
+
+</html>

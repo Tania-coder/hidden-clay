@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Three places in Aarhus to buy, paint and make ceramics: Lertøj, Creative Space and UKH.">
+    <title>Hidden Clay – Handmade Ceramics in Aarhus</title>
+    <link rel="icon" href="images/favicon.ico">
+    <!-- fonts: Geist for headings, Inter for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Leaflet: library for the interactive map -->
+    <link rel="stylesheet" href="css/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="has-reveal">
+    <!-- Header start -->
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main">
+            <a class="brand" href="index.html">Hidden Clay</a>
+            <ul class="nav-links">
+                <li><a href="lertoj.html">Lertøj</a></li>
+                <li><a href="creative-space.html">Creative Space</a></li>
+                <li><a href="ukh.html">UKH</a></li>
+                <li><a href="index.html#map">Map</a></li>
+                <li><a href="index.html#events">Events</a></li>
+            </ul>
+            <div class="nav-right">
+                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <a class="btn btn-primary" href="#places">Choose a place</a>
+            </div>
+            <button class="burger" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+                <span class="icon i-menu"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- menu for phones, opened by the burger button -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="nav">
+            <a class="brand" href="index.html">Hidden Clay</a>
+            <div class="mobile-menu-top">
+                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <button class="burger menu-close" type="button" aria-label="Close menu">
+                    <span class="icon i-x"></span>
+                </button>
+            </div>
+        </div>
+        <ul>
+            <li><a href="lertoj.html">Lertøj</a></li>
+            <li><a href="creative-space.html">Creative Space</a></li>
+            <li><a href="ukh.html">UKH</a></li>
+            <li><a href="index.html#map">Map</a></li>
+            <li><a href="index.html#events">Events</a></li>
+        </ul>
+    </div>
+    <!-- Header end -->
+
+    <main>
+        <!-- Hero start -->
+        <section class="hero">
+            <div class="container">
+                <h1>
+                    <span>Hidden</span>
+                    <span class="hero-tagline">3 places in Aarhus<br>to buy, paint and make</span>
+                    <span>Clay</span>
+                </h1>
+            </div>
+        </section>
+
+        <div class="intro container">
+            <p>A shop where you meet the maker. A café where you paint your own. A workshop where you shape clay from scratch.</p>
+            <p>No one asks if you are talented. Just bring your hands and a little time, and take home something made by hand.</p>
+        </div>
+        <!-- Hero end -->
+
+        <!-- Places start -->
+        <section class="place-stack container" id="places" aria-label="The three places">
+            <a class="place-card" href="lertoj.html">
+                <img src="images/places/lertoj-hero.jpg" alt="Shelves of handmade cups at Lertøj">
+                <div class="place-card-text">
+                    <h2>Lertøj</h2>
+                    <p>Cups and bowls sold by the ceramicists who made them.</p>
+                    <p class="place-card-facts">Priced per piece · No booking</p>
+                    <p class="place-card-link">Open Lertøj →</p>
+                </div>
+            </a>
+
+            <a class="place-card" href="creative-space.html">
+                <img src="images/places/creative-space-hero.jpg" alt="Painting a white cup at Creative Space">
+                <div class="place-card-text">
+                    <h2>Creative Space</h2>
+                    <p>Pick a ready cup or plate, paint it, collect it a week later.</p>
+                    <p class="place-card-facts">Pay per piece · About 2 hours</p>
+                    <p class="place-card-link">Open Creative Space →</p>
+                </div>
+            </a>
+
+            <a class="place-card" href="ukh.html">
+                <img src="images/places/ukh-hero.jpg" alt="Hands shaping clay on a pottery wheel at UKH">
+                <div class="place-card-text">
+                    <h2>UKH</h2>
+                    <p>Shape your own piece at the wheel in an open workshop.</p>
+                    <p class="place-card-facts">40 DKK a day · Ages 15–30</p>
+                    <p class="place-card-link">Open UKH →</p>
+                </div>
+            </a>
+        </section>
+        <!-- Places end -->
+
+        <!-- Map start -->
+        <section class="section" id="map">
+            <div class="container">
+                <div class="map-head">
+                    <h2>Find them on the map</h2>
+                    <ul class="legend">
+                    <li>
+                        <button class="legend-btn" type="button" data-place="lertoj">
+                            <span class="badge badge-lertoj"><span class="icon i-coffee"></span></span>
+                            <span>Lertøj · Buy</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="legend-btn" type="button" data-place="cs">
+                            <span class="badge badge-cs"><span class="icon i-paintbrush"></span></span>
+                            <span>Creative Space · Paint</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="legend-btn" type="button" data-place="ukh">
+                            <span class="badge badge-ukh"><span class="icon i-amphora"></span></span>
+                            <span>UKH · Make</span>
+                        </button>
+                    </li>
+                    </ul>
+                </div>
+                <div class="map" id="home-map" role="region" aria-label="Map of the three places in Aarhus"></div>
+            </div>
+        </section>
+        <!-- Map end -->
+
+        <!-- Events start -->
+        <section class="section events" id="events">
+            <div class="container">
+                <div class="events-head">
+                    <h2>What's on this week</h2>
+                    <div class="events-week">
+                        <button class="btn btn-light btn-round" type="button" id="week-prev" aria-label="Previous week">
+                            <span class="icon i-left"></span>
+                        </button>
+                        <p id="week-range" aria-live="polite"></p>
+                        <button class="btn btn-light btn-round" type="button" id="week-next" aria-label="Next week">
+                            <span class="icon i-right"></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- the days are filled in by js/events.js -->
+                <div class="week" id="week"></div>
+                <div class="dots" id="week-dots" aria-hidden="true"></div>
+            </div>
+        </section>
+        <!-- Events end -->
+
+        <!-- Film start -->
+        <section class="film" aria-label="Film">
+            <img src="images/places/creative-space-table.jpg" alt="">
+            <div class="film-content">
+                <h2>A short film from our visits:<br>from the shop shelf to the kiln</h2>
+                <a class="play-btn" href="#" aria-label="Play the film">
+                    <span class="icon i-play"></span>
+                </a>
+            </div>
+        </section>
+        <!-- Film end -->
+
+        <!-- Partners start -->
+        <section class="section partners">
+            <div class="container">
+                <h2>Our partners</h2>
+                <ul class="partner-list" id="partner-list">
+                    <li class="partner">
+                        <div class="partner-logo"><img src="images/partners/logo-aarhus.png" alt="Aarhus Kommune"></div>
+                        <strong>Aarhus Kommune</strong>
+                        <p>City of Aarhus · runs UKH</p>
+                    </li>
+                    <li class="partner">
+                        <div class="partner-logo dark"><img src="images/partners/logo-nordea.png" alt="Nordea-fonden"></div>
+                        <strong>Nordea-fonden</strong>
+                        <p>Funded the UKH clay workshop</p>
+                    </li>
+                    <li class="partner">
+                        <div class="partner-logo"><img src="images/partners/logo-realdania.png" alt="Realdania"></div>
+                        <strong>Realdania</strong>
+                        <p>Philanthropic foundation</p>
+                    </li>
+                </ul>
+                <div class="dots" id="partner-dots" aria-hidden="true"></div>
+            </div>
+        </section>
+        <!-- Partners end -->
+    </main>
+
+    <!-- Footer start -->
+    <footer class="site-footer">
+        <div class="container footer-contacts">
+            <div>
+                <h3>Lertøj</h3>
+                <ul>
+                    <li><a href="tel:+4550157750"><span class="icon i-phone"></span>+45 50 15 77 50</a></li>
+                    <li><a href="https://www.facebook.com/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Butik/galleri LERTØJ</a></li>
+                    <li><a href="https://m.me/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-messenger"></span>Messenger</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Creative Space</h3>
+                <ul>
+                    <li><a href="tel:+4533790073"><span class="icon i-phone"></span>+45 33 79 00 73</a></li>
+                    <li><a href="mailto:aarhus@creative-space.dk"><span class="icon i-mail"></span>aarhus@creative-space.dk</a></li>
+                    <li><a href="https://www.instagram.com/creativespacedk/" target="_blank" rel="noopener"><span class="icon i-instagram"></span>@creativespacedk</a></li>
+                    <li><a href="https://www.facebook.com/creativespace.dk" target="_blank" rel="noopener"><span class="icon i-facebook"></span>creativespace.dk</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>UKH Ceramics</h3>
+                <ul>
+                    <li><a href="tel:+4541874544"><span class="icon i-phone"></span>+45 41 87 45 44</a></li>
+                    <li><a href="mailto:ukhkeramik@gmail.com"><span class="icon i-mail"></span>ukhkeramik@gmail.com</a></li>
+                    <li><a href="https://www.ungdomskulturhuset.com/ceramics" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Facebook group</a></li>
+                    <li><a href="https://discord.gg/epgYbuBUx9" target="_blank" rel="noopener"><span class="icon i-discord"></span>Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-name" aria-hidden="true">HIDDEN CLAY</p>
+        <p class="footer-small">Student exam project, Multimedia Design, Business Academy Aarhus, 2026</p>
+    </footer>
+    <!-- Footer end -->
+
+    <!-- Event window start -->
+    <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-title">
+        <button class="dialog-close" type="button" aria-label="Close"><span class="icon i-x"></span></button>
+        <img id="event-photo" src="images/places/ukh-hero.jpg" alt="">
+        <div class="event-body">
+            <p class="kicker" id="event-kicker"></p>
+            <h3 id="event-title">Event</h3>
+            <p><span class="tag" id="event-tag">Beginners welcome</span></p>
+            <dl class="facts facts-grid">
+                <div><dt>Date</dt><dd id="event-date"></dd></div>
+                <div><dt>Time</dt><dd id="event-time"></dd></div>
+                <div><dt>Place</dt><dd id="event-place"></dd></div>
+                <div><dt>Price</dt><dd id="event-price"></dd></div>
+            </dl>
+            <div class="btn-row" id="event-actions"></div>
+            <div class="event-nav">
+                <button type="button" id="event-prev">← Previous event</button>
+                <button type="button" id="event-next">Next event →</button>
+            </div>
+        </div>
+    </dialog>
+    <!-- Event window end -->
+
+    <!-- Route window start -->
+    <dialog class="route-dialog" id="route-dialog" aria-labelledby="route-title">
+        <button class="dialog-close" type="button" aria-label="Close"><span class="icon i-x"></span></button>
+        <p class="kicker" id="route-kicker"></p>
+        <h3 id="route-title">Route</h3>
+        <ul class="route-modes" id="route-modes"></ul>
+        <p class="kicker">Open the route in</p>
+        <div class="route-apps">
+            <a class="btn btn-primary" id="route-google" href="#" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn-outline" id="route-apple" href="#" target="_blank" rel="noopener">Apple Maps</a>
+            <a class="btn btn-outline" id="route-osm" href="#" target="_blank" rel="noopener">OpenStreetMap</a>
+            <button class="btn btn-back dialog-cancel" type="button">Cancel</button>
+        </div>
+    </dialog>
+    <!-- Route window end -->
+
+    <!-- Scripts start -->
+    <script src="js/leaflet.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/events.js"></script>
+    <!-- Scripts end -->
+</body>
+
+</html>
