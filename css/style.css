@@ -137,6 +137,14 @@ ol {
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
+/* every underline on the site is thick enough to see */
+a,
+button,
+span,
+strong {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
 /* ---- Reset + base end ---- */
 
 
@@ -1311,13 +1319,20 @@ dialog::backdrop {
 
 .tabs a {
     flex: none;
-    padding: 16px 0 13px;
-    border-bottom: 3px solid transparent;
+    padding: 16px 0;
     text-decoration: none;
 }
 
+/* chosen tab: thick, clearly visible line under the word */
+.tabs a[aria-selected="true"],
+.tabs a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 10px;
+}
+
 .tabs a[aria-selected="true"] {
-    border-color: var(--cream);
+    font-weight: 600;
 }
 
 .tab-panel {
@@ -1629,13 +1644,14 @@ dialog::backdrop {
 
 .booking-steps li {
     padding-bottom: 4px;
-    border-bottom: 1px solid transparent;
+    border-bottom: 3px solid transparent;
     color: var(--brown);
 }
 
 .booking-steps .current {
-    border-color: var(--cocoa);
+    border-color: var(--oxblood);
     color: var(--cocoa);
+    font-weight: 600;
 }
 
 .booking-body {
@@ -2336,7 +2352,7 @@ dialog::backdrop {
     }
 
     .tabs a {
-        padding: 24px 0 21px;
+        padding: 24px 0;
         font-size: 18px;
     }
 
