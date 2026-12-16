@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <!-- Leaflet: library for the interactive map -->
     <link rel="stylesheet" href="css/leaflet.css">
-    <link rel="stylesheet" href="css/style.css?v=20">
+    <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 
 <body class="has-reveal">
@@ -180,10 +180,11 @@
 
         <!-- Film start -->
         <section class="film" aria-label="Film">
-            <img src="images/places/creative-space-table.jpg" alt="">
-            <a class="play-btn" href="#" aria-label="Play the film">
+            <!-- my own film from the visits; it starts when the play button is pressed -->
+            <video id="film-video" src="video/hidden-clay-film.mp4" poster="images/places/film-poster.jpg" preload="metadata" playsinline></video>
+            <button class="play-btn" type="button" id="film-play" aria-label="Play the film">
                 <span class="icon i-play"></span>
-            </a>
+            </button>
             <p>A short film from our visits:<br>from the shop shelf to the kiln.</p>
         </section>
         <!-- Film end -->
@@ -287,10 +288,10 @@
 
     <!-- Scripts start -->
     <script src="js/leaflet.js"></script>
-    <script src="js/lang.js?v=20"></script>
-    <script src="js/menu.js?v=20"></script>
-    <script src="js/map.js?v=20"></script>
-    <script src="js/events.js?v=20"></script>
+    <script src="js/lang.js?v=21"></script>
+    <script src="js/menu.js?v=21"></script>
+    <script src="js/map.js?v=21"></script>
+    <script src="js/events.js?v=21"></script>
     <!-- Scripts end -->
 </body>
 

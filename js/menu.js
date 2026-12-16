@@ -97,3 +97,24 @@ function makeDots(list, dots) {
 }
 
 makeDots(document.getElementById("partner-list"), document.getElementById("partner-dots"));
+
+
+// ---- Film on the home page ----
+// the play button starts the film with the normal video controls
+const filmVideo = document.getElementById("film-video");
+const filmPlay = document.getElementById("film-play");
+
+if (filmVideo && filmPlay) {
+    filmPlay.addEventListener("click", function () {
+        filmVideo.closest(".film").classList.add("is-playing");
+        filmVideo.controls = true;
+        filmVideo.play();
+    });
+
+    // at the end the poster and play button come back
+    filmVideo.addEventListener("ended", function () {
+        filmVideo.closest(".film").classList.remove("is-playing");
+        filmVideo.controls = false;
+        filmVideo.load();
+    });
+}
