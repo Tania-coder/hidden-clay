@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="has-reveal" data-place="cs">
+<body data-place="cs">
     <!-- Header start -->
     <header class="site-header">
         <nav class="nav container" aria-label="Main">
@@ -29,7 +29,7 @@
                 <li><a href="index.html#events">Events</a></li>
             </ul>
             <div class="nav-right">
-                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <p class="nav-lang"><button type="button" data-lang="EN" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="DA" aria-pressed="false">DA</button></p>
             </div>
             <button class="burger" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
                 <span class="icon i-menu"></span>
@@ -42,7 +42,7 @@
         <div class="nav">
             <a class="brand" href="index.html">Hidden Clay</a>
             <div class="mobile-menu-top">
-                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <p class="nav-lang"><button type="button" data-lang="EN" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="DA" aria-pressed="false">DA</button></p>
                 <button class="burger menu-close" type="button" aria-label="Close menu">
                     <span class="icon i-x"></span>
                 </button>
@@ -64,10 +64,13 @@
             <img src="images/places/creative-space-hero.jpg" alt="A painted cup on a table at Creative Space">
             <div class="container">
                 <h1>Creative Space</h1>
-                <button class="btn btn-light" type="button" data-open="booking-dialog">Book a table</button>
+                <button class="btn btn-light" type="button" data-booking>Book a table</button>
             </div>
         </section>
         <!-- Place hero end -->
+
+        <!-- everything below slides over the photo while scrolling -->
+        <div class="over">
 
         <!-- Tab bar start -->
         <div class="tab-bar">
@@ -79,7 +82,7 @@
                     <a href="#visit" role="tab" id="tab-visit" aria-controls="visit" aria-selected="false">Visit info</a>
                     <a href="#reviews" role="tab" id="tab-reviews" aria-controls="reviews" aria-selected="false">Reviews</a>
                 </nav>
-                <button class="btn btn-light" type="button" data-open="booking-dialog">Book a table</button>
+                <button class="btn btn-light" type="button" data-booking>Book a table</button>
             </div>
         </div>
         <!-- Tab bar end -->
@@ -89,15 +92,15 @@
             <div class="container">
                 <h2 class="hook">A cobblestone street, a white cup, and an afternoon that goes by too fast</h2>
                 <ul class="overview-facts">
-                    <li><strong>Latin Quarter</strong><span>A cobbled street that almost feels like Paris</span></li>
-                    <li><strong>59 seats</strong><span>Come alone or bring the whole group</span></li>
-                    <li><strong>Outdoor tables</strong><span>Paint in the sun on warm days</span></li>
+                    <li>Latin Quarter · A cobbled street that almost feels like Paris</li>
+                    <li>59 seats · Come alone or bring the whole group</li>
+                    <li>Outdoor tables · Paint in the sun on warm days</li>
                 </ul>
                 <div class="photo-grid">
-                    <img src="images/places/creative-space-table.jpg" alt="Painted pieces on a café table">
-                    <img src="images/places/creative-space-painting.jpg" alt="A guest painting a plate">
-                    <img src="images/places/creative-space-shelf.jpg" alt="Shelf of white pieces ready to paint">
-                    <img src="images/places/creative-space-street.jpg" alt="Studsgade, the street outside">
+                    <img src="images/places/creative-space-photo-1.jpg" alt="Inside Creative Space Aarhus">
+                    <img src="images/places/creative-space-photo-2.jpg" alt="Painting at Creative Space">
+                    <img src="images/places/creative-space-photo-3.jpg" alt="Painting at Creative Space">
+                    <img src="images/places/creative-space-photo-4.jpg" alt="Painted pieces at Creative Space">
                 </div>
             </div>
         </section>
@@ -108,24 +111,27 @@
             <div class="container">
                 <h2 class="panel-title">How a visit works</h2>
                 <ol class="steps">
+                    <li class="step-photo"><img src="images/places/creative-space-step-1.jpg" alt=""></li>
                     <li class="step">
                         <h3>Book a table</h3>
                         <p>Pick a day and time online.</p>
                     </li>
+                    <li class="step-photo"><img src="images/places/creative-space-step-2.jpg" alt=""></li>
                     <li class="step">
                         <h3>Pick a piece</h3>
                         <p>About 300 to choose from.</p>
                     </li>
-                    <li><img class="step-photo" src="images/places/creative-space-pieces.jpg" alt="White pieces to choose from"></li>
                     <li class="step">
                         <h3>Paint it</h3>
                         <p>Staff explain at the start, in English too.</p>
                     </li>
+                    <li class="step-photo"><img src="images/places/creative-space-step-3.jpg" alt=""></li>
                     <li class="step">
                         <h3>Leave it</h3>
                         <p>Staff glaze and fire it for you.</p>
                     </li>
-                    <li><img class="step-photo" src="images/places/creative-space-brushes.jpg" alt="Brushes and colours"></li>
+                    <li class="step-photo"><img src="images/places/creative-space-step-4.jpg" alt=""></li>
+                    <li class="step-photo"><img src="images/places/creative-space-step-5.jpg" alt=""></li>
                     <li class="step">
                         <h3>Pick it up</h3>
                         <p>Ready in about 7 days.</p>
@@ -180,24 +186,26 @@
                     <h2 class="panel-title">Hours and address</h2>
                     <table class="hours" id="hours">
                         <caption class="visually-hidden">Opening hours</caption>
-                        <tr data-day="0"><th scope="row">Mon</th><td>10–19</td></tr>
-                        <tr data-day="1"><th scope="row">Tue</th><td>10–19</td></tr>
-                        <tr data-day="2"><th scope="row">Wed</th><td>10–19</td></tr>
-                        <tr data-day="3"><th scope="row">Thu</th><td>10–19</td></tr>
-                        <tr data-day="4"><th scope="row">Fri</th><td>10–19</td></tr>
-                        <tr data-day="5"><th scope="row">Sat</th><td>10–19</td></tr>
-                        <tr data-day="6"><th scope="row">Sun</th><td>10–19</td></tr>
+                        <tr data-day="0"><th scope="row">Monday</th><td>10–19</td></tr>
+                        <tr data-day="1"><th scope="row">Tuesday</th><td>10–19</td></tr>
+                        <tr data-day="2"><th scope="row">Wednesday</th><td>10–19</td></tr>
+                        <tr data-day="3"><th scope="row">Thursday</th><td>10–19</td></tr>
+                        <tr data-day="4"><th scope="row">Friday</th><td>10–19</td></tr>
+                        <tr data-day="5"><th scope="row">Saturday</th><td>10–19</td></tr>
+                        <tr data-day="6"><th scope="row">Sunday</th><td>10–19</td></tr>
                     </table>
                 </div>
                 <div>
                     <div class="map" id="place-map" role="region" aria-label="Map of Creative Space"></div>
-                    <p class="address">Studsgade 7, 8000 Aarhus C</p>
-                    <div class="contact-icons">
+                    <div class="visit-row">
+                        <p class="address">Studsgade 7, 8000 Aarhus C</p>
+                        <div class="contact-icons">
                         <a href="tel:+4533790073" aria-label="Call Creative Space"><span class="icon i-phone"></span></a>
                         <a href="mailto:aarhus@creative-space.dk" aria-label="Email Creative Space"><span class="icon i-mail"></span></a>
                         <a href="https://www.instagram.com/creativespacedk/" target="_blank" rel="noopener" aria-label="Creative Space on Instagram"><span class="icon i-instagram"></span></a>
                         <a href="https://www.facebook.com/creativespace.dk" target="_blank" rel="noopener" aria-label="Creative Space on Facebook"><span class="icon i-facebook"></span></a>
                         <a href="https://creative-space.dk/en/pages/arhus" target="_blank" rel="noopener" aria-label="Creative Space website"><span class="icon i-globe"></span></a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -207,9 +215,10 @@
         <!-- Reviews start -->
         <section class="tab-panel" id="reviews" role="tabpanel" aria-labelledby="tab-reviews">
             <div class="container reviews">
+                <h2 class="panel-title">What visitors say</h2>
                 <div>
-                    <h2 class="panel-title">What visitors say</h2>
                     <p class="rating">4.6</p>
+                    <a class="google-link" href="https://www.google.com/maps/search/?api=1&amp;query=Creative+Space+Aarhus+Studsgade+7" target="_blank" rel="noopener">Google · 167 reviews →</a>
                 </div>
                 <div class="quotes">
                     <blockquote>
@@ -224,7 +233,6 @@
                         <p>“The process was very rushed”</p>
                         <footer>★★★☆☆ · 2023</footer>
                     </blockquote>
-                    <a class="google-link" href="https://www.google.com/maps/search/?api=1&amp;query=Creative+Space+Aarhus+Studsgade+7" target="_blank" rel="noopener">Google · 167 reviews →</a>
                 </div>
             </div>
         </section>
@@ -233,151 +241,122 @@
         <div class="back-home">
             <a class="btn btn-back" href="index.html">Back to home</a>
         </div>
-    </main>
-
-    <!-- Footer start -->
-    <footer class="site-footer">
-        <div class="container footer-contacts">
-            <div>
-                <h3>Lertøj</h3>
-                <ul>
-                    <li><a href="tel:+4550157750"><span class="icon i-phone"></span>+45 50 15 77 50</a></li>
-                    <li><a href="https://www.facebook.com/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Butik/galleri LERTØJ</a></li>
-                    <li><a href="https://m.me/lertoejaarhus" target="_blank" rel="noopener"><span class="icon i-messenger"></span>Messenger</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>Creative Space</h3>
-                <ul>
-                    <li><a href="tel:+4533790073"><span class="icon i-phone"></span>+45 33 79 00 73</a></li>
-                    <li><a href="mailto:aarhus@creative-space.dk"><span class="icon i-mail"></span>aarhus@creative-space.dk</a></li>
-                    <li><a href="https://www.instagram.com/creativespacedk/" target="_blank" rel="noopener"><span class="icon i-instagram"></span>@creativespacedk</a></li>
-                    <li><a href="https://www.facebook.com/creativespace.dk" target="_blank" rel="noopener"><span class="icon i-facebook"></span>creativespace.dk</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>UKH Ceramics</h3>
-                <ul>
-                    <li><a href="tel:+4541874544"><span class="icon i-phone"></span>+45 41 87 45 44</a></li>
-                    <li><a href="mailto:ukhkeramik@gmail.com"><span class="icon i-mail"></span>ukhkeramik@gmail.com</a></li>
-                    <li><a href="https://www.ungdomskulturhuset.com/ceramics" target="_blank" rel="noopener"><span class="icon i-facebook"></span>Facebook group</a></li>
-                    <li><a href="https://discord.gg/epgYbuBUx9" target="_blank" rel="noopener"><span class="icon i-discord"></span>Discord</a></li>
-                </ul>
-            </div>
         </div>
-        <p class="footer-name" aria-hidden="true">HIDDEN CLAY</p>
-        <p class="footer-small">Student exam project, Multimedia Design, Business Academy Aarhus, 2026</p>
-    </footer>
-    <!-- Footer end -->
+    </main>
 
     <!-- Booking window start -->
     <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
         <div class="booking">
-            <img class="booking-photo" src="images/places/creative-space-table.jpg" alt="">
             <div class="booking-panel">
-                <div>
-                    <button class="btn btn-back" type="button" id="booking-back">Back</button>
+                <div class="booking-top">
+                    <button class="btn btn-back btn-small" type="button" id="booking-back">Back</button>
+                    <ol class="booking-steps" id="booking-steps">
+                        <li class="current">01 Guests</li>
+                        <li>02 Day</li>
+                        <li>03 Time</li>
+                        <li>04 Details</li>
+                    </ol>
                 </div>
-                <ol class="booking-steps" id="booking-steps">
-                    <li class="current">01 Guests</li>
-                    <li>02 Day</li>
-                    <li>03 Time</li>
-                    <li>04 Details</li>
-                </ol>
-                <p class="kicker" id="booking-kicker">Book a table · Creative Space Aarhus</p>
-                <h2 id="booking-title">How many of you?</h2>
-                <p class="booking-summary" id="booking-summary" hidden></p>
 
-                <!-- step 1: guests -->
-                <div class="booking-step" data-step="1">
-                    <div class="chips" id="guest-chips">
+                <div class="booking-body">
+                    <p class="kicker" id="booking-kicker">BOOK A TABLE · CREATIVE SPACE AARHUS</p>
+                    <h2 id="booking-title">How many of you?</h2>
+
+                    <!-- step 1: guests -->
+                    <div class="booking-step" data-step="1">
+                        <div class="chips" id="guest-chips">
                             <button class="chip" type="button" aria-pressed="false">1</button>
                             <button class="chip" type="button" aria-pressed="true">2</button>
                             <button class="chip" type="button" aria-pressed="false">3</button>
                             <button class="chip" type="button" aria-pressed="false">4</button>
                             <button class="chip" type="button" aria-pressed="false">5</button>
                             <button class="chip" type="button" aria-pressed="false">6</button>
+                        </div>
+                        <dl class="rows">
+                            <div><dt>Table</dt><dd>About 2 hours</dd></div>
+                            <div><dt>You pay</dt><dd>From 229 kr per piece, at the café</dd></div>
+                            <div><dt>Ready</dt><dd>Glazed and fired, pick up after 7 days</dd></div>
+                        </dl>
                     </div>
-                    <dl class="facts">
-                        <div><dt>Table</dt><dd>About 2 hours</dd></div>
-                        <div><dt>You pay</dt><dd>From 229 kr per piece, at the café</dd></div>
-                        <div><dt>Ready</dt><dd>Glazed and fired, pick up after 7 days</dd></div>
-                    </dl>
-                    <button class="btn btn-primary" type="button" data-next>Next: pick a day</button>
-                </div>
 
-                <!-- step 2: day -->
-                <div class="booking-step" data-step="2" hidden>
-                    <div class="calendar-head">
-                        <button type="button" id="month-prev" aria-label="Previous month"><span class="icon i-left"></span></button>
-                        <p id="month-name"></p>
-                        <button type="button" id="month-next" aria-label="Next month"><span class="icon i-right"></span></button>
+                    <!-- step 2: day -->
+                    <div class="booking-step" data-step="2" hidden>
+                        <div class="calendar-head">
+                            <p id="month-name">December 2026</p>
+                            <div>
+                                <button type="button" id="month-prev" aria-label="Previous month"><span class="icon i-left"></span></button>
+                                <button type="button" id="month-next" aria-label="Next month"><span class="icon i-right"></span></button>
+                            </div>
+                        </div>
+                        <div class="calendar" id="calendar"></div>
                     </div>
-                    <div class="calendar" id="calendar"></div>
-                    <button class="btn btn-primary" type="button" data-next disabled>Next: pick a time</button>
-                </div>
 
-                <!-- step 3: time -->
-                <div class="booking-step" data-step="3" hidden>
-                    <div class="slot-groups" id="slots">
-                        <div class="time-group">
+                    <!-- step 3: time -->
+                    <div class="booking-step" data-step="3" hidden>
+                        <div class="time-table" id="slots">
+                        <div class="time-row">
                             <h3>Morning</h3>
-                            <div class="slots"><button type="button" aria-pressed="false">10:00</button><button type="button" aria-pressed="false">10:15</button><button type="button" aria-pressed="false">10:30</button></div>
+                            <button type="button" aria-pressed="false">10:00</button><button type="button" aria-pressed="false">10:15</button><button type="button" aria-pressed="false">10:30</button>
                         </div>
-                        <div class="time-group">
+                        <div class="time-row">
                             <h3>Midday</h3>
-                            <div class="slots"><button type="button" aria-pressed="false">12:15</button><button type="button" aria-pressed="false">12:30</button><button type="button" aria-pressed="false">12:45</button></div>
+                            <button type="button" aria-pressed="false">12:15</button><button type="button" aria-pressed="false">12:30</button><button type="button" aria-pressed="false">12:45</button>
                         </div>
-                        <div class="time-group">
+                        <div class="time-row">
                             <h3>Afternoon</h3>
-                            <div class="slots"><button type="button" aria-pressed="false">14:30</button><button type="button" aria-pressed="false">14:45</button><button type="button" aria-pressed="false">15:00</button></div>
+                            <button type="button" aria-pressed="false">14:30</button><button type="button" aria-pressed="false">14:45</button><button type="button" aria-pressed="false">15:00</button>
                         </div>
-                        <div class="time-group">
+                        <div class="time-row">
                             <h3>Late afternoon</h3>
-                            <div class="slots"><button type="button" aria-pressed="false">16:45</button><button type="button" aria-pressed="false">17:00</button><button type="button" aria-pressed="false">17:15</button></div>
+                            <button type="button" aria-pressed="false">16:45</button><button type="button" aria-pressed="false">17:00</button><button type="button" aria-pressed="false">17:15</button>
                         </div>
+                        </div>
+                        <a class="waiting-list" href="mailto:aarhus@creative-space.dk?subject=Waiting%20list">No time fits? Join the waiting list →</a>
                     </div>
-                    <a class="waiting-list" href="mailto:aarhus@creative-space.dk?subject=Waiting%20list">No time fits? Join the waiting list →</a>
-                    <button class="btn btn-primary" type="button" data-next disabled>Next: your details</button>
+
+                    <!-- step 4: details -->
+                    <form class="booking-step form" data-step="4" id="booking-form" hidden>
+                        <label>Name
+                            <input type="text" name="name" placeholder="Your full name" autocomplete="name" required>
+                        </label>
+                        <label>Phone
+                            <input type="tel" name="phone" placeholder="+45 12 34 56 78" autocomplete="tel" required>
+                        </label>
+                        <label>Email
+                            <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </label>
+                        <label>Comment (optional)
+                            <input type="text" name="comment" placeholder="Someone not painting?">
+                        </label>
+                    </form>
+
+                    <!-- step 5: confirmation -->
+                    <div class="booking-step" data-step="5" hidden>
+                        <dl class="rows">
+                            <div><dt>When</dt><dd id="confirm-when"></dd></div>
+                            <div><dt>How long</dt><dd>About 2 hours</dd></div>
+                            <div><dt>Guests</dt><dd id="confirm-guests"></dd></div>
+                            <div><dt>Where</dt><dd>Studsgade 7, Latin Quarter</dd></div>
+                        </dl>
+                    </div>
                 </div>
 
-                <!-- step 4: details -->
-                <form class="booking-step form" data-step="4" id="booking-form" hidden>
-                    <label>Name
-                        <input type="text" name="name" placeholder="Your full name" autocomplete="name" required>
-                    </label>
-                    <label>Phone
-                        <input type="tel" name="phone" placeholder="+45 12 34 56 78" autocomplete="tel" required>
-                    </label>
-                    <label>Email
-                        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-                    </label>
-                    <label>Comment (optional)
-                        <textarea name="comment" rows="2" placeholder="Someone not painting?"></textarea>
-                    </label>
-                    <button class="btn btn-primary" type="submit">Book the table</button>
-                </form>
-
-                <!-- step 5: confirmation -->
-                <div class="booking-step" data-step="5" hidden>
-                    <dl class="facts">
-                        <div><dt>When</dt><dd id="confirm-when"></dd></div>
-                        <div><dt>How long</dt><dd>About 2 hours</dd></div>
-                        <div><dt>Guests</dt><dd id="confirm-guests"></dd></div>
-                        <div><dt>Where</dt><dd>Studsgade 7, Latin Quarter</dd></div>
-                    </dl>
+                <div class="booking-bottom">
+                    <p class="booking-summary" id="booking-summary"></p>
                     <div class="btn-row">
-                        <button class="btn btn-primary" type="button" id="booking-done">Done</button>
-                        <button class="btn btn-outline" type="button" id="booking-how">How a visit works</button>
+                        <button class="btn btn-outline" type="button" id="booking-how" hidden>How a visit works</button>
+                        <button class="btn btn-primary" type="button" id="booking-next">Next: pick a day</button>
                     </div>
                 </div>
             </div>
+            <img class="booking-photo" src="images/places/booking-creative-space.jpg" alt="">
         </div>
     </dialog>
     <!-- Booking window end -->
 
     <!-- Scripts start -->
     <script src="js/leaflet.js"></script>
+    <script src="js/lang.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/tabs.js"></script>
     <script src="js/map.js"></script>

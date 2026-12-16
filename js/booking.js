@@ -1,6 +1,7 @@
 // booking.js – "Book a table" window on the Creative Space page.
 // 5 steps: guests → day → time → details → confirmation.
 // This is a student concept: nothing is sent, the booking only shows on screen.
+// t() and the date words come from lang.js, so the window works in English and Danish.
 
 const bookingDialog = document.getElementById("booking-dialog");
 const bookingTitle = document.getElementById("booking-title");
@@ -8,12 +9,13 @@ const bookingKicker = document.getElementById("booking-kicker");
 const bookingSummary = document.getElementById("booking-summary");
 const stepList = document.querySelectorAll("#booking-steps li");
 const steps = document.querySelectorAll(".booking-step");
+const nextButton = document.getElementById("booking-next");
+const howButton = document.getElementById("booking-how");
+const bookingForm = document.getElementById("booking-form");
 
-const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-// the heading of each step
-const questions = ["How many of you?", "Which day?", "What time?", "Who's coming?", ""];
+// heading and button text of each step
+const questions = ["How many of you?", "Which day?", "What time?", "Who’s coming?"];
+const nextTexts = ["Next: pick a day", "Next: pick a time", "Next: your details", "Book the table", "Done"];
 
 // what the guest has chosen so far
 const booking = { guests: 2, day: null, time: null };
@@ -32,40 +34,66 @@ function showStep(number) {
     document.getElementById("booking-steps").hidden = number === 5;
 
     if (number === 5) {
-        bookingKicker.textContent = "Booking confirmed · Creative Space Aarhus";
-        bookingTitle.textContent = "See you on " + weekdays[booking.day.getDay()];
+        bookingKicker.textContent = t("BOOKING CONFIRMED · CREATIVE SPACE AARHUS");
+        bookingTitle.textContent = t("See you on ") + weekdayName(booking.day);
     } else {
-        bookingKicker.textContent = "Book a table · Creative Space Aarhus";
-        bookingTitle.textContent = questions[number - 1];
+        bookingKicker.textContent = t("BOOK A TABLE · CREATIVE SPACE AARHUS");
+        bookingTitle.textContent = t(questions[number - 1]);
     }
+
+    nextButton.textContent = t(nextTexts[number - 1]);
+    howButton.hidden = number !== 5;
+    updateNext();
     updateSummary();
 }
 
-// small line under the heading, e.g. "2 guests · Thu 17 December"
+// the Next button only works when the step has a choice
+function updateNext() {
+    nextButton.disabled = (step === 2 && !booking.day) || (step === 3 && !booking.time);
+}
+
+// small line next to the button, e.g. "2 guests · Thu 17 December"
 function updateSummary() {
     const parts = [];
-    if (step > 1) {
+    if (step > 1 && step < 5) {
         parts.push(guestText());
     }
-    if (step > 2 && booking.day) {
-        parts.push(weekdays[booking.day.getDay()].slice(0, 3) + " " + booking.day.getDate() + " " + months[booking.day.getMonth()]);
+    if (step > 2 && step < 5 && booking.day) {
+        parts.push(longDate(booking.day));
     }
-    if (step > 3 && booking.time) {
+    if (step > 3 && step < 5 && booking.time) {
         parts.push(booking.time);
     }
     bookingSummary.textContent = parts.join(" · ");
-    bookingSummary.hidden = parts.length === 0 || step === 5;
 }
 
 function guestText() {
+    if (currentLang() === "DA") {
+        return booking.guests + (booking.guests === 1 ? " gæst" : " gæster");
+    }
     return booking.guests + (booking.guests === 1 ? " guest" : " guests");
 }
 
-// "Next" buttons
-document.querySelectorAll("[data-next]").forEach(function (button) {
-    button.addEventListener("click", function () {
-        showStep(step + 1);
-    });
+nextButton.addEventListener("click", function () {
+    if (step === 4) {
+        // let the browser check the required fields first
+        if (!bookingForm.reportValidity()) {
+            return;
+        }
+        document.getElementById("confirm-when").textContent = longDate(booking.day) + " · " + booking.time;
+        document.getElementById("confirm-guests").textContent = guestText();
+    }
+    if (step === 5) {
+        bookingDialog.close();
+        return;
+    }
+    showStep(step + 1);
+});
+
+// Enter in the form works like the button
+bookingForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    nextButton.click();
 });
 
 // "Back" goes one step back, or closes the window on the first step
@@ -75,6 +103,11 @@ document.getElementById("booking-back").addEventListener("click", function () {
     } else {
         showStep(step - 1);
     }
+});
+
+howButton.addEventListener("click", function () {
+    bookingDialog.close();
+    window.showTab("how", true);
 });
 
 
@@ -95,7 +128,6 @@ chips.forEach(function (chip) {
 // ---- Step 2: calendar ----
 const calendar = document.getElementById("calendar");
 const monthName = document.getElementById("month-name");
-const dayNext = document.querySelector('[data-step="2"] [data-next]');
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -110,12 +142,13 @@ function isClosed(date) {
 let shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 
 function drawCalendar() {
-    monthName.textContent = months[shownMonth.getMonth()] + " " + shownMonth.getFullYear();
+    const name = monthNames()[shownMonth.getMonth()];
+    monthName.textContent = name.charAt(0).toUpperCase() + name.slice(1) + " " + shownMonth.getFullYear();
     document.getElementById("month-prev").disabled = shownMonth <= new Date(today.getFullYear(), today.getMonth(), 1);
 
     calendar.innerHTML = "";
-    ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].forEach(function (name) {
-        calendar.innerHTML += '<span class="weekday">' + name + "</span>";
+    ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].forEach(function (day) {
+        calendar.innerHTML += '<span class="weekday">' + t(day) + "</span>";
     });
 
     // empty cells before the 1st (the week starts on Monday)
@@ -130,20 +163,19 @@ function drawCalendar() {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = d;
-        button.setAttribute("aria-label", weekdays[date.getDay()] + " " + d + " " + months[date.getMonth()]);
+        button.setAttribute("aria-label", longDate(date));
 
         if (date < today) {
             button.disabled = true;
         } else if (isClosed(date)) {
             button.disabled = true;
             button.classList.add("closed");
-            button.setAttribute("aria-label", button.getAttribute("aria-label") + ", closed");
         } else {
             const chosen = booking.day && date.getTime() === booking.day.getTime();
             button.setAttribute("aria-pressed", chosen ? "true" : "false");
             button.addEventListener("click", function () {
                 booking.day = date;
-                dayNext.disabled = false;
+                updateNext();
                 drawCalendar();
             });
         }
@@ -161,12 +193,9 @@ document.getElementById("month-next").addEventListener("click", function () {
     drawCalendar();
 });
 
-drawCalendar();
-
 
 // ---- Step 3: time ----
 const slots = document.querySelectorAll("#slots button");
-const timeNext = document.querySelector('[data-step="3"] [data-next]');
 
 slots.forEach(function (slot) {
     slot.addEventListener("click", function () {
@@ -175,54 +204,38 @@ slots.forEach(function (slot) {
         });
         slot.setAttribute("aria-pressed", "true");
         booking.time = slot.textContent;
-        timeNext.disabled = false;
+        updateNext();
     });
 });
 
 
-// ---- Step 4: details form ----
-document.getElementById("booking-form").addEventListener("submit", function (event) {
-    event.preventDefault(); // the browser has already checked the required fields
-
-    document.getElementById("confirm-when").textContent =
-        weekdays[booking.day.getDay()].slice(0, 3) + " " + booking.day.getDate() + " " + months[booking.day.getMonth()] + " · " + booking.time;
-    document.getElementById("confirm-guests").textContent = guestText();
-    showStep(5);
-});
-
-
-// ---- Step 5: confirmation ----
-document.getElementById("booking-done").addEventListener("click", function () {
-    bookingDialog.close();
-});
-
-document.getElementById("booking-how").addEventListener("click", function () {
-    bookingDialog.close();
-    window.showTab("how", true);
-});
-
-// start again from step 1 every time the window opens
-document.querySelectorAll('[data-open="booking-dialog"]').forEach(function (button) {
-    button.addEventListener("click", function () {
-        if (step === 5) {
-            booking.day = null;
-            booking.time = null;
-            dayNext.disabled = true;
-            timeNext.disabled = true;
-            document.getElementById("booking-form").reset();
-            slots.forEach(function (slot) {
-                slot.setAttribute("aria-pressed", "false");
-            });
-            drawCalendar();
-        }
-        showStep(1);
-    });
-});
-
-// open the window straight away when coming from "Book a table" on the home page
-if (new URLSearchParams(location.search).get("book") === "table") {
+// ---- Opening the window ----
+function startBooking() {
+    if (step === 5) {
+        // start again after a finished booking
+        booking.day = null;
+        booking.time = null;
+        bookingForm.reset();
+        slots.forEach(function (slot) {
+            slot.setAttribute("aria-pressed", "false");
+        });
+    }
+    drawCalendar();
     showStep(1);
     bookingDialog.showModal();
 }
 
-showStep(1);
+document.querySelectorAll("[data-booking]").forEach(function (button) {
+    button.addEventListener("click", startBooking);
+});
+
+// redraw the texts when the language changes
+document.addEventListener("langchange", function () {
+    drawCalendar();
+    showStep(step);
+});
+
+// open the window straight away when coming from "Book a table" on the home page
+if (new URLSearchParams(location.search).get("book") === "table") {
+    startBooking();
+}

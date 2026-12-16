@@ -29,7 +29,7 @@
                 <li><a href="index.html#events">Events</a></li>
             </ul>
             <div class="nav-right">
-                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <p class="nav-lang"><button type="button" data-lang="EN" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="DA" aria-pressed="false">DA</button></p>
                 <a class="btn btn-primary" href="#places">Choose a place</a>
             </div>
             <button class="burger" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
@@ -43,7 +43,7 @@
         <div class="nav">
             <a class="brand" href="index.html">Hidden Clay</a>
             <div class="mobile-menu-top">
-                <p class="nav-lang"><span class="active">EN</span><span aria-hidden="true">/</span><span>DA</span></p>
+                <p class="nav-lang"><button type="button" data-lang="EN" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="DA" aria-pressed="false">DA</button></p>
                 <button class="burger menu-close" type="button" aria-label="Close menu">
                     <span class="icon i-x"></span>
                 </button>
@@ -71,6 +71,8 @@
             </div>
         </section>
 
+        <!-- everything below slides over the hero while scrolling -->
+        <div class="over">
         <div class="intro container">
             <p>A shop where you meet the maker. A café where you paint your own. A workshop where you shape clay from scratch.</p>
             <p>No one asks if you are talented. Just bring your hands and a little time, and take home something made by hand.</p>
@@ -80,7 +82,7 @@
         <!-- Places start -->
         <section class="place-stack container" id="places" aria-label="The three places">
             <a class="place-card" href="lertoj.html">
-                <img src="images/places/lertoj-hero.jpg" alt="Shelves of handmade cups at Lertøj">
+                <img src="images/places/lertoj-card.jpg" alt="Shelves of handmade cups at Lertøj">
                 <div class="place-card-text">
                     <h2>Lertøj</h2>
                     <p>Cups and bowls sold by the ceramicists who made them.</p>
@@ -90,7 +92,7 @@
             </a>
 
             <a class="place-card" href="creative-space.html">
-                <img src="images/places/creative-space-hero.jpg" alt="Painting a white cup at Creative Space">
+                <img src="images/places/creative-space-card.jpg" alt="Painting a white cup at Creative Space">
                 <div class="place-card-text">
                     <h2>Creative Space</h2>
                     <p>Pick a ready cup or plate, paint it, collect it a week later.</p>
@@ -100,7 +102,7 @@
             </a>
 
             <a class="place-card" href="ukh.html">
-                <img src="images/places/ukh-hero.jpg" alt="Hands shaping clay on a pottery wheel at UKH">
+                <img src="images/places/ukh-card.jpg" alt="Hands shaping clay on a pottery wheel at UKH">
                 <div class="place-card-text">
                     <h2>UKH</h2>
                     <p>Shape your own piece at the wheel in an open workshop.</p>
@@ -113,31 +115,37 @@
 
         <!-- Map start -->
         <section class="section" id="map">
-            <div class="container">
-                <div class="map-head">
-                    <h2>Find them on the map</h2>
+            <div class="container map-layout">
+                <div class="map-side">
+                    <h2>Find them<br>on the map</h2>
                     <ul class="legend">
                     <li>
-                        <button class="legend-btn" type="button" data-place="lertoj">
-                            <span class="badge badge-lertoj"><span class="icon i-coffee"></span></span>
-                            <span>Lertøj · Buy</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="legend-btn" type="button" data-place="cs">
-                            <span class="badge badge-cs"><span class="icon i-paintbrush"></span></span>
-                            <span>Creative Space · Paint</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="legend-btn" type="button" data-place="ukh">
+                        <button class="legend-btn" type="button" data-place="ukh" aria-pressed="false">
                             <span class="badge badge-ukh"><span class="icon i-amphora"></span></span>
-                            <span>UKH · Make</span>
+                            <span>UKH</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="legend-btn" type="button" data-place="cs" aria-pressed="false">
+                            <span class="badge badge-cs"><span class="icon i-paintbrush"></span></span>
+                            <span>Creative Space</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="legend-btn" type="button" data-place="lertoj" aria-pressed="false">
+                            <span class="badge badge-lertoj"><span class="icon i-coffee"></span></span>
+                            <span>Lertøj</span>
                         </button>
                     </li>
                     </ul>
+                    <p class="route-place" id="route-place" hidden></p>
+                    <div class="route-actions" id="route-actions" hidden>
+                        <button class="btn btn-primary" type="button" id="route-open">Open in maps ↗</button>
+                        <button class="btn btn-back" type="button" id="route-back">Back to home</button>
+                    </div>
                 </div>
                 <div class="map" id="home-map" role="region" aria-label="Map of the three places in Aarhus"></div>
+                <ul class="route-modes" id="route-modes" hidden></ul>
             </div>
         </section>
         <!-- Map end -->
@@ -146,12 +154,14 @@
         <section class="section events" id="events">
             <div class="container">
                 <div class="events-head">
-                    <h2>What's on this week</h2>
-                    <div class="events-week">
+                    <div>
+                        <h2>What’s on this week</h2>
+                        <p class="week-range" id="week-range" aria-live="polite"></p>
+                    </div>
+                    <div class="week-buttons">
                         <button class="btn btn-light btn-round" type="button" id="week-prev" aria-label="Previous week">
                             <span class="icon i-left"></span>
                         </button>
-                        <p id="week-range" aria-live="polite"></p>
                         <button class="btn btn-light btn-round" type="button" id="week-next" aria-label="Next week">
                             <span class="icon i-right"></span>
                         </button>
@@ -167,12 +177,10 @@
         <!-- Film start -->
         <section class="film" aria-label="Film">
             <img src="images/places/creative-space-table.jpg" alt="">
-            <div class="film-content">
-                <h2>A short film from our visits:<br>from the shop shelf to the kiln</h2>
-                <a class="play-btn" href="#" aria-label="Play the film">
-                    <span class="icon i-play"></span>
-                </a>
-            </div>
+            <a class="play-btn" href="#" aria-label="Play the film">
+                <span class="icon i-play"></span>
+            </a>
+            <p>A short film from our visits:<br>from the shop shelf to the kiln.</p>
         </section>
         <!-- Film end -->
 
@@ -182,18 +190,15 @@
                 <h2>Our partners</h2>
                 <ul class="partner-list" id="partner-list">
                     <li class="partner">
-                        <div class="partner-logo"><img src="images/partners/logo-aarhus.png" alt="Aarhus Kommune"></div>
-                        <strong>Aarhus Kommune</strong>
+                        <img src="images/partners/logo-aarhus.png" alt="Aarhus Kommune">
                         <p>City of Aarhus · runs UKH</p>
                     </li>
-                    <li class="partner">
-                        <div class="partner-logo dark"><img src="images/partners/logo-nordea.png" alt="Nordea-fonden"></div>
-                        <strong>Nordea-fonden</strong>
+                    <li class="partner dark">
+                        <img src="images/partners/logo-nordea.png" alt="Nordea-fonden">
                         <p>Funded the UKH clay workshop</p>
                     </li>
                     <li class="partner">
-                        <div class="partner-logo"><img src="images/partners/logo-realdania.png" alt="Realdania"></div>
-                        <strong>Realdania</strong>
+                        <img src="images/partners/logo-realdania.png" alt="Realdania">
                         <p>Philanthropic foundation</p>
                     </li>
                 </ul>
@@ -201,6 +206,7 @@
             </div>
         </section>
         <!-- Partners end -->
+        </div>
     </main>
 
     <!-- Footer start -->
@@ -234,28 +240,29 @@
             </div>
         </div>
         <p class="footer-name" aria-hidden="true">HIDDEN CLAY</p>
-        <p class="footer-small">Student exam project, Multimedia Design, Business Academy Aarhus, 2026</p>
     </footer>
     <!-- Footer end -->
 
     <!-- Event window start -->
     <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-title">
         <button class="dialog-close" type="button" aria-label="Close"><span class="icon i-x"></span></button>
-        <img id="event-photo" src="images/places/ukh-hero.jpg" alt="">
+        <img id="event-photo" src="images/places/event-window-ukh.jpg" alt="">
         <div class="event-body">
-            <p class="kicker" id="event-kicker"></p>
-            <h3 id="event-title">Event</h3>
-            <p><span class="tag" id="event-tag">Beginners welcome</span></p>
-            <dl class="facts facts-grid">
-                <div><dt>Date</dt><dd id="event-date"></dd></div>
-                <div><dt>Time</dt><dd id="event-time"></dd></div>
-                <div><dt>Place</dt><dd id="event-place"></dd></div>
-                <div><dt>Price</dt><dd id="event-price"></dd></div>
-            </dl>
-            <div class="btn-row" id="event-actions"></div>
+            <div class="event-main">
+                <p class="kicker" id="event-kicker"></p>
+                <h3 id="event-title">Event</h3>
+                <p><span class="tag" id="event-tag">Beginners welcome</span></p>
+                <dl class="facts facts-grid">
+                    <div><dt>Date</dt><dd id="event-date"></dd></div>
+                    <div><dt>Time</dt><dd id="event-time"></dd></div>
+                    <div><dt>Place</dt><dd id="event-place"></dd></div>
+                    <div><dt>Price</dt><dd id="event-price"></dd></div>
+                </dl>
+                <div class="btn-row" id="event-actions"></div>
+            </div>
             <div class="event-nav">
                 <button type="button" id="event-prev">← Previous event</button>
-                <button type="button" id="event-next">Next event →</button>
+                <button type="button" id="event-next">Next: Tomorrow →</button>
             </div>
         </div>
     </dialog>
@@ -263,22 +270,20 @@
 
     <!-- Route window start -->
     <dialog class="route-dialog" id="route-dialog" aria-labelledby="route-title">
-        <button class="dialog-close" type="button" aria-label="Close"><span class="icon i-x"></span></button>
-        <p class="kicker" id="route-kicker"></p>
-        <h3 id="route-title">Route</h3>
-        <ul class="route-modes" id="route-modes"></ul>
-        <p class="kicker">Open the route in</p>
+        <p class="kicker" id="route-kicker">Route to UKH</p>
+        <h3 id="route-title">Open the route in</h3>
         <div class="route-apps">
-            <a class="btn btn-primary" id="route-google" href="#" target="_blank" rel="noopener">Google Maps</a>
-            <a class="btn btn-outline" id="route-apple" href="#" target="_blank" rel="noopener">Apple Maps</a>
-            <a class="btn btn-outline" id="route-osm" href="#" target="_blank" rel="noopener">OpenStreetMap</a>
-            <button class="btn btn-back dialog-cancel" type="button">Cancel</button>
+            <a class="btn btn-outline" id="route-google" href="#" target="_blank" rel="noopener">Google Maps <span class="icon i-external"></span></a>
+            <a class="btn btn-outline" id="route-apple" href="#" target="_blank" rel="noopener">Apple Maps <span class="icon i-external"></span></a>
+            <a class="btn btn-outline" id="route-osm" href="#" target="_blank" rel="noopener">OpenStreetMap <span class="icon i-external"></span></a>
+            <button class="route-cancel dialog-cancel" type="button">Cancel</button>
         </div>
     </dialog>
     <!-- Route window end -->
 
     <!-- Scripts start -->
     <script src="js/leaflet.js"></script>
+    <script src="js/lang.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/map.js"></script>
     <script src="js/events.js"></script>

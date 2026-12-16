@@ -5,10 +5,11 @@
 const kinds = {
     csPaint: {
         place: "Creative Space",
-        kicker: "Creative Space · Paint",
+        kicker: "CREATIVE SPACE · PAINT",
         where: "Creative Space, Studsgade 7",
         price: "Pay for the piece you paint",
-        photo: "images/places/creative-space-hero.jpg",
+        photo: "images/places/event-creative-space.jpg",
+        windowPhoto: "images/places/event-window-creative-space.jpg",
         beginners: true,
         button: "Book a table",
         link: "creative-space.html?book=table",
@@ -17,10 +18,11 @@ const kinds = {
     },
     ukhOpen: {
         place: "UKH",
-        kicker: "UKH · Make",
+        kicker: "UKH · MAKE",
         where: "UKH, Grethe Scheuers Allé 5B",
         price: "40 DKK a day + clay 20 DKK/kg",
-        photo: "images/places/ukh-hero.jpg",
+        photo: "images/places/event-ukh.jpg",
+        windowPhoto: "images/places/event-window-ukh.jpg",
         beginners: true,
         button: "Get directions",
         link: "https://www.google.com/maps/dir/?api=1&destination=56.15914,10.18650",
@@ -29,10 +31,11 @@ const kinds = {
     },
     ukhWheel: {
         place: "UKH",
-        kicker: "UKH · Make",
+        kicker: "UKH · MAKE",
         where: "UKH, Grethe Scheuers Allé 5B",
         price: "40 DKK a day + clay 20 DKK/kg",
-        photo: "images/places/ukh-hero.jpg",
+        photo: "images/places/event-ukh.jpg",
+        windowPhoto: "images/places/event-window-ukh.jpg",
         beginners: false,
         button: "Call to book a wheel",
         link: "tel:+4541874544",
@@ -41,10 +44,11 @@ const kinds = {
     },
     ukhCourse: {
         place: "UKH",
-        kicker: "UKH · Make",
+        kicker: "UKH · MAKE",
         where: "UKH, Grethe Scheuers Allé 5B",
         price: "Course 350–450 DKK",
-        photo: "images/places/ukh-hero.jpg",
+        photo: "images/places/event-ukh.jpg",
+        windowPhoto: "images/places/event-window-ukh.jpg",
         beginners: false,
         button: "Call to sign up",
         link: "tel:+4541874544",
@@ -75,9 +79,6 @@ const events = [
 // the Mondays of the weeks we show
 const weeks = ["2026-12-07", "2026-12-14"];
 
-const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
 
 // ---- Date helpers ----
 function toDate(text) {
@@ -95,9 +96,11 @@ function sameDay(a, b) {
     return a.toDateString() === b.toDateString();
 }
 
-// "Wed 16 Dec"
-function shortDate(date) {
-    return dayNames[(date.getDay() + 6) % 7].slice(0, 3) + " " + date.getDate() + " " + monthNames[date.getMonth()].slice(0, 3);
+// "10–14.45" becomes "10.00–14.45"
+function longTime(time) {
+    return time.split("–").map(function (part) {
+        return part.includes(".") ? part : part + ".00";
+    }).join("–");
 }
 
 const today = new Date();
@@ -113,6 +116,15 @@ function nextOpenEvent(event) {
     return events.find(function (other) {
         return kinds[other.kind].place === place && !isEnded(other);
     });
+}
+
+// "Book next · Wed 9 Dec" / "Book næste · ons. 9. dec."
+function nextDateText(date) {
+    const month = monthNames()[date.getMonth()].slice(0, 3);
+    if (currentLang() === "DA") {
+        return shortDay(date).toLowerCase() + ". " + date.getDate() + ". " + month + ".";
+    }
+    return shortDay(date) + " " + date.getDate() + " " + month;
 }
 
 
@@ -142,7 +154,7 @@ function eventButton(event) {
     button.innerHTML =
         '<img src="' + kind.photo + '" alt="">' +
         '<span class="kicker">' + kind.place + " · " + event.time + "</span>" +
-        "<strong>" + event.title + "</strong>";
+        "<strong>" + t(event.title) + "</strong>";
     button.addEventListener("click", function () {
         openEvent(events.indexOf(event));
     });
@@ -152,20 +164,25 @@ function eventButton(event) {
 function showWeek() {
     const monday = toDate(weeks[weekIndex]);
     const sunday = addDays(monday, 6);
-    weekRange.textContent = monday.getDate() + "–" + sunday.getDate() + " " + monthNames[sunday.getMonth()];
+    const month = monthNames()[sunday.getMonth()];
+    weekRange.textContent = currentLang() === "DA"
+        ? monday.getDate() + ".–" + sunday.getDate() + ". " + month
+        : monday.getDate() + "–" + sunday.getDate() + " " + month;
     weekPrev.disabled = weekIndex === 0;
     weekNext.disabled = weekIndex === weeks.length - 1;
 
     weekBox.innerHTML = "";
     for (let i = 0; i < 7; i++) {
         const day = addDays(monday, i);
-        const column = document.createElement("div");
-        column.className = "day";
-        column.innerHTML = '<p class="day-name">' + dayNames[i].slice(0, 3) + " <span>" + String(day.getDate()).padStart(2, "0") + "</span></p>";
-
         const dayEvents = events.filter(function (event) {
             return sameDay(toDate(event.date), day);
         });
+
+        const column = document.createElement("div");
+        column.className = "day" + (dayEvents.length > 1 ? " two-events" : "");
+        column.innerHTML = '<p class="day-name">' + shortDay(day) + "</p>" +
+            '<p class="day-date">' + String(day.getDate()).padStart(2, "0") +
+            (sameDay(day, today) ? " <span>" + t("Today") + "</span>" : "") + "</p>";
 
         if (dayEvents.length > 0) {
             dayEvents.forEach(function (event) {
@@ -183,11 +200,14 @@ function showWeek() {
     }
 }
 
-// a day with no events
+// a day with no events: dashed box with a link to the next event
 function quietDay(day) {
     const box = document.createElement("div");
     box.className = "quiet-day";
-    box.innerHTML = "<strong>A quiet day</strong><span>Nothing planned for " + dayNames[(day.getDay() + 6) % 7] + ". See what is on next week.</span>";
+    const line = currentLang() === "DA"
+        ? "Intet planlagt " + weekdayName(day) + ". Se, hvad der sker i næste uge."
+        : "Nothing planned for " + weekdayName(day) + ". See what is on next week.";
+    box.innerHTML = "<strong>" + t("A quiet day") + "</strong><span>" + line + "</span>";
 
     const next = events.find(function (event) {
         return toDate(event.date) > day;
@@ -195,7 +215,7 @@ function quietDay(day) {
     if (next) {
         const link = document.createElement("button");
         link.type = "button";
-        link.textContent = "Next event: " + shortDate(toDate(next.date)).slice(0, -4) + " →";
+        link.textContent = t("Next event") + ": " + dayAndNumber(toDate(next.date)) + " →";
         link.addEventListener("click", function () {
             openEvent(events.indexOf(next));
         });
@@ -221,6 +241,7 @@ showWeek();
 
 // ---- Event window ----
 const eventDialog = document.getElementById("event-dialog");
+const eventNext = document.getElementById("event-next");
 let currentEvent = 0;
 
 function openEvent(index) {
@@ -228,16 +249,17 @@ function openEvent(index) {
     const event = events[index];
     const kind = kinds[event.kind];
     const ended = isEnded(event);
+    const date = toDate(event.date);
 
     eventDialog.classList.toggle("is-ended", ended);
-    document.getElementById("event-photo").src = kind.photo;
-    document.getElementById("event-kicker").textContent = kind.kicker + (ended ? " · Ended" : "");
-    document.getElementById("event-title").textContent = event.title;
-    document.getElementById("event-tag").hidden = !kind.beginners;
-    document.getElementById("event-date").textContent = shortDate(toDate(event.date));
-    document.getElementById("event-time").textContent = event.time;
-    document.getElementById("event-place").textContent = kind.where;
-    document.getElementById("event-price").textContent = kind.price;
+    document.getElementById("event-photo").src = kind.windowPhoto;
+    document.getElementById("event-kicker").textContent = t(kind.kicker + (ended ? " · ENDED" : ""));
+    document.getElementById("event-title").textContent = t(event.title);
+    document.getElementById("event-tag").hidden = !kind.beginners || ended;
+    document.getElementById("event-date").textContent = longDate(date);
+    document.getElementById("event-time").textContent = longTime(event.time);
+    document.getElementById("event-place").textContent = t(kind.where);
+    document.getElementById("event-price").textContent = t(kind.price);
 
     // buttons: the main action (or the next date if it has ended) + the place page
     const actions = document.getElementById("event-actions");
@@ -248,7 +270,7 @@ function openEvent(index) {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "btn btn-primary";
-            button.textContent = kind.nextWord + " · " + shortDate(toDate(next.date));
+            button.textContent = t(kind.nextWord) + " · " + nextDateText(toDate(next.date));
             button.addEventListener("click", function () {
                 openEvent(events.indexOf(next));
             });
@@ -256,13 +278,22 @@ function openEvent(index) {
         }
     } else {
         const external = kind.link.startsWith("http");
-        actions.innerHTML = '<a class="btn btn-primary" href="' + kind.link + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" + kind.button + "</a>";
+        actions.innerHTML = '<a class="btn btn-primary" href="' + kind.link + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" + t(kind.button) + "</a>";
     }
-    actions.innerHTML += '<a class="btn btn-outline" href="' + kind.page + '">Open ' + kind.place + " page</a>";
+    actions.innerHTML += '<a class="btn btn-outline" href="' + kind.page + '">' + t("Open " + kind.place + " page") + "</a>";
 
-    // previous / next event in the list
+    // previous event, and the next one: "Same day", "Tomorrow" or its date
     document.getElementById("event-prev").disabled = index === 0;
-    document.getElementById("event-next").disabled = index === events.length - 1;
+    const next = events[index + 1];
+    if (!next) {
+        eventNext.textContent = t("Back to the week →");
+    } else if (sameDay(toDate(next.date), date)) {
+        eventNext.textContent = t("Next: Same day →");
+    } else if (sameDay(toDate(next.date), addDays(date, 1))) {
+        eventNext.textContent = t("Next: Tomorrow →");
+    } else {
+        eventNext.textContent = t("Next") + ": " + dayAndNumber(toDate(next.date)) + " →";
+    }
 
     if (!eventDialog.open) {
         eventDialog.showModal();
@@ -273,6 +304,18 @@ document.getElementById("event-prev").addEventListener("click", function () {
     openEvent(currentEvent - 1);
 });
 
-document.getElementById("event-next").addEventListener("click", function () {
-    openEvent(currentEvent + 1);
+eventNext.addEventListener("click", function () {
+    if (currentEvent === events.length - 1) {
+        eventDialog.close();
+    } else {
+        openEvent(currentEvent + 1);
+    }
+});
+
+// texts again in the new language
+document.addEventListener("langchange", function () {
+    showWeek();
+    if (eventDialog.open) {
+        openEvent(currentEvent);
+    }
 });

@@ -17,6 +17,7 @@ A responsive website about three places in Aarhus where you can **buy**, **paint
 
 ## JavaScript features
 
+- `js/lang.js` – English / Danish switch (EN/DA) and Danish texts, loaded first
 - `js/menu.js` – burger menu on phones, opening and closing windows, carousel dots
 - `js/tabs.js` – tabs on the place pages, today's opening hours in bold
 - `js/map.js` – map with the three places (Leaflet), route window with Google Maps / Apple Maps / OpenStreetMap
@@ -29,7 +30,7 @@ A responsive website about three places in Aarhus where you can **buy**, **paint
 hidden-clay/
 ├── index.html · lertoj.html · creative-space.html · ukh.html
 ├── css/       style.css (own code) · leaflet.css (library)
-├── js/        menu.js · tabs.js · map.js · events.js · booking.js · leaflet.js (library)
+├── js/        lang.js · menu.js · tabs.js · map.js · events.js · booking.js · leaflet.js (library)
 ├── images/    places/ · partners/ · icons/ · favicon.ico
 └── README.md
 ```
@@ -40,3 +41,4 @@ HTML5, CSS3 and plain JavaScript. Fonts: Geist and Inter (Google Fonts). Icons: 
 Map: Leaflet 1.9.4, tiles © Esri, HERE, Garmin, © OpenStreetMap contributors.
 
 Design: Figma. Prices, opening hours and contacts were checked on the places' own websites in December 2026.
+

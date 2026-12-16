@@ -1,7 +1,7 @@
 // map.js – the map on the home page and on the "Visit info" tabs.
 // Uses the Leaflet library (loaded in the HTML before this file).
 
-// the three places: position, colour icon and travel times from Aarhus H
+// the three places: position, icon and travel times from Aarhus H
 const places = {
     ukh: {
         name: "UKH",
@@ -10,7 +10,7 @@ const places = {
         lat: 56.15914,
         lng: 10.18650,
         icon: "amphora",
-        routes: { walk: "25 min · 1.9 km", bike: "12 min · 2.0 km", bus: "15 min · 2.0 km", car: "8 min · 2.0 km" }
+        routes: { walk: ["25 min", "1.9 km"], bike: ["12 min", "2.0 km"], bus: ["15 min", "2.0 km"], car: ["8 min", "2.0 km"] }
     },
     cs: {
         name: "Creative Space",
@@ -19,7 +19,7 @@ const places = {
         lat: 56.15935,
         lng: 10.20980,
         icon: "paintbrush",
-        routes: { walk: "16 min · 1.2 km", bike: "8 min · 1.4 km", bus: "10 min · 1.6 km", car: "7 min · 1.6 km" }
+        routes: { walk: ["16 min", "1.2 km"], bike: ["8 min", "1.4 km"], bus: ["10 min", "1.6 km"], car: ["7 min", "1.6 km"] }
     },
     lertoj: {
         name: "Lertøj",
@@ -28,7 +28,7 @@ const places = {
         lat: 56.15790,
         lng: 10.20793,
         icon: "coffee",
-        routes: { walk: "13 min · 1.0 km", bike: "8 min · 1.2 km", bus: "10 min · 2.5 km", car: "10 min · 2.5 km" }
+        routes: { walk: ["13 min", "1.0 km"], bike: ["8 min", "1.2 km"], bus: ["10 min", "2.5 km"], car: ["10 min", "2.5 km"] }
     }
 };
 
@@ -52,30 +52,9 @@ function makePin(key) {
     });
 }
 
-
-// ---- Route window ----
-const routeDialog = document.getElementById("route-dialog");
-
-function openRoute(key) {
-    const place = places[key];
-    const target = place.lat + "," + place.lng;
-
-    document.getElementById("route-kicker").textContent = place.name + " · " + place.what;
-    document.getElementById("route-title").textContent = "Route to " + place.name;
-
-    // one card per way of travelling: icon, name, time · distance
-    const modes = document.getElementById("route-modes");
-    modes.innerHTML = "";
-    for (const mode in place.routes) {
-        modes.innerHTML += '<li><span class="icon i-' + mode + '"></span><span><strong>' + modeNames[mode] + "</strong>" + place.routes[mode] + "</span></li>";
-    }
-
-    // links to the map apps
-    document.getElementById("route-google").href = "https://www.google.com/maps/dir/?api=1&destination=" + target;
-    document.getElementById("route-apple").href = "https://maps.apple.com/?daddr=" + target;
-    document.getElementById("route-osm").href = "https://www.openstreetmap.org/?mlat=" + place.lat + "&mlon=" + place.lng + "#map=17/" + place.lat + "/" + place.lng;
-
-    routeDialog.showModal();
+// "Make · Grethe Scheuers Allé 5B" in the chosen language
+function labelText(place) {
+    return "<strong>" + place.name + "</strong><span>" + t(place.what + " · " + place.address) + "</span>";
 }
 
 
@@ -86,31 +65,102 @@ if (homeMapBox) {
     const homeMap = L.map(homeMapBox, { scrollWheelZoom: false });
     addTiles(homeMap);
 
+    const markers = {};
     const bounds = [];
+    let chosen = null;
+
     for (const key in places) {
         const place = places[key];
         const marker = L.marker([place.lat, place.lng], { icon: makePin(key), title: place.name }).addTo(homeMap);
         // names next to the pins only on bigger screens, on phones they overlap
         if (window.innerWidth >= 768) {
-            marker.bindTooltip("<strong>" + place.name + "</strong>" + place.what + " · " + place.address, {
+            marker.bindTooltip(labelText(place), {
                 permanent: true,
-                direction: "right",
-                offset: [18, 0],
+                direction: "left",
+                offset: [-20, 0],
                 className: "map-label"
             });
         }
         marker.on("click", function () {
-            openRoute(key);
+            showRoute(key);
         });
+        markers[key] = marker;
         bounds.push([place.lat, place.lng]);
     }
-    homeMap.fitBounds(bounds, { paddingTopLeft: [60, 60], paddingBottomRight: [220, 60] });
+    homeMap.fitBounds(bounds, { paddingTopLeft: [260, 60], paddingBottomRight: [60, 60] });
 
-    // legend buttons open the route too
-    document.querySelectorAll(".legend-btn").forEach(function (button) {
-        button.addEventListener("click", function () {
-            openRoute(button.dataset.place);
+    const routePlace = document.getElementById("route-place");
+    const routeActions = document.getElementById("route-actions");
+    const routeModes = document.getElementById("route-modes");
+    const legendButtons = document.querySelectorAll(".legend-btn");
+
+    // the chosen place: big name, buttons and the 4 ways to get there
+    function showRoute(key) {
+        chosen = key;
+        const place = places[key];
+
+        routePlace.textContent = place.name;
+        routePlace.hidden = false;
+        routeActions.hidden = false;
+
+        routeModes.innerHTML = "";
+        for (const mode in place.routes) {
+            routeModes.innerHTML += '<li><span class="icon i-' + mode + '"></span><strong>' + place.routes[mode][0] +
+                '</strong><small>' + place.routes[mode][1] + '</small><span class="visually-hidden">' + t(modeNames[mode]) + "</span></li>";
+        }
+        routeModes.hidden = false;
+
+        legendButtons.forEach(function (button) {
+            button.setAttribute("aria-pressed", button.dataset.place === key ? "true" : "false");
         });
+        for (const other in markers) {
+            markers[other].getElement().classList.toggle("is-dim", other !== key);
+        }
+    }
+
+    // back to the map with all three places
+    function hideRoute() {
+        chosen = null;
+        routePlace.hidden = true;
+        routeActions.hidden = true;
+        routeModes.hidden = true;
+        legendButtons.forEach(function (button) {
+            button.setAttribute("aria-pressed", "false");
+        });
+        for (const key in markers) {
+            markers[key].getElement().classList.remove("is-dim");
+        }
+    }
+
+    legendButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            showRoute(button.dataset.place);
+        });
+    });
+
+    document.getElementById("route-back").addEventListener("click", hideRoute);
+
+    // "Open in maps" opens a small window with the 3 map apps
+    document.getElementById("route-open").addEventListener("click", function () {
+        const place = places[chosen];
+        const target = place.lat + "," + place.lng;
+        document.getElementById("route-kicker").textContent = t("Route to " + place.name);
+        document.getElementById("route-google").href = "https://www.google.com/maps/dir/?api=1&destination=" + target;
+        document.getElementById("route-apple").href = "https://maps.apple.com/?daddr=" + target;
+        document.getElementById("route-osm").href = "https://www.openstreetmap.org/?mlat=" + place.lat + "&mlon=" + place.lng + "#map=17/" + place.lat + "/" + place.lng;
+        document.getElementById("route-dialog").showModal();
+    });
+
+    // labels again in the new language
+    document.addEventListener("langchange", function () {
+        for (const key in markers) {
+            if (markers[key].getTooltip()) {
+                markers[key].setTooltipContent(labelText(places[key]));
+            }
+        }
+        if (chosen) {
+            showRoute(chosen);
+        }
     });
 }
 

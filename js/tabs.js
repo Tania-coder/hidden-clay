@@ -14,11 +14,16 @@ function showTab(id, scroll) {
     });
 
     // keep the address in the browser up to date, so the tab can be shared
-    history.replaceState(null, "", "#" + id);
+    // (only after a click: on page load it would make the browser jump down)
+    if (scroll) {
+        history.replaceState(null, "", "#" + id);
+    }
 
     // go back to the top of the tabs when the tab is changed
-    if (scroll) {
-        tabBar.scrollIntoView({ behavior: "smooth" });
+    // (only if the page is scrolled further down than the tab bar)
+    const barTop = tabBar.parentElement.offsetTop - tabBar.offsetHeight;
+    if (scroll && window.scrollY > barTop) {
+        window.scrollTo({ top: barTop, behavior: "smooth" });
     }
 
     // the map needs to know its size again when its tab becomes visible
