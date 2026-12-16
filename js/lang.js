@@ -69,6 +69,7 @@ const DA = {
     "Beginners welcome": "Begyndere velkomne",
     "UKH · MAKE": "UKH · LAV",
     "CREATIVE SPACE · PAINT": "CREATIVE SPACE · MAL",
+    "Ended": "Afsluttet",
     "UKH · MAKE · ENDED": "UKH · LAV · AFSLUTTET",
     "CREATIVE SPACE · PAINT · ENDED": "CREATIVE SPACE · MAL · AFSLUTTET",
     "UKH, Grethe Scheuers Allé 5B": "UKH, Grethe Scheuers Allé 5B",

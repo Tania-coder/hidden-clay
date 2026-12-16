@@ -912,6 +912,17 @@ main {
     font-size: 12px;
 }
 
+/* days that have passed: faded (55 %) like in the Figma prototype,
+   full colour again on hover so they can still be opened */
+.day.is-past .day-slot {
+    opacity: 0.55;
+    transition: opacity 0.3s, background 0.3s, color 0.3s;
+}
+
+.day.is-past .day-slot:hover {
+    opacity: 1;
+}
+
 .event-btn {
     display: flex;
     flex-direction: column;

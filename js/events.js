@@ -153,7 +153,7 @@ function eventButton(event) {
     button.className = "event-btn" + (isEnded(event) ? " is-ended" : "");
     button.innerHTML =
         '<img src="' + kind.photo + '" alt="">' +
-        '<span class="kicker">' + kind.place + " · " + event.time + "</span>" +
+        '<span class="kicker">' + kind.place + " · " + event.time + (isEnded(event) ? " · " + t("Ended") : "") + "</span>" +
         "<strong>" + t(event.title) + "</strong>";
     button.addEventListener("click", function () {
         openEvent(events.indexOf(event));
@@ -179,7 +179,8 @@ function showWeek() {
         });
 
         const column = document.createElement("div");
-        column.className = "day" + (dayEvents.length > 1 ? " two-events" : "");
+        // days before today are shown faded, like in the Figma prototype
+        column.className = "day" + (dayEvents.length > 1 ? " two-events" : "") + (day < today ? " is-past" : "");
         column.innerHTML = '<p class="day-name">' + shortDay(day) + "</p>";
 
         // date + events sit on one slot that turns light on hover (as in Figma)
