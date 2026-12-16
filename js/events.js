@@ -38,7 +38,7 @@ const kinds = {
         windowPhoto: "images/places/event-window-ukh.jpg",
         beginners: false,
         button: "Call to book a wheel",
-        link: "tel:+4541874544",
+        link: "ukh.html?open=call-dialog",
         page: "ukh.html",
         nextWord: "Join next"
     },
@@ -51,7 +51,7 @@ const kinds = {
         windowPhoto: "images/places/event-window-ukh.jpg",
         beginners: false,
         button: "Call to sign up",
-        link: "tel:+4541874544",
+        link: "ukh.html?open=call-dialog",
         page: "ukh.html",
         nextWord: "Join next"
     }
@@ -285,7 +285,8 @@ function openEvent(index) {
         const external = kind.link.startsWith("http");
         actions.innerHTML = '<a class="btn btn-primary" href="' + kind.link + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" + t(kind.button) + "</a>";
     }
-    actions.innerHTML += '<a class="btn btn-outline" href="' + kind.page + '">' + t("Open " + kind.place + " page") + "</a>";
+    // insertAdjacentHTML keeps the click on the "next date" button (innerHTML += would remove it)
+    actions.insertAdjacentHTML("beforeend", '<a class="btn btn-outline" href="' + kind.page + '">' + t("Open " + kind.place + " page") + "</a>");
 
     // previous event, and the next one: "Same day", "Tomorrow" or its date
     document.getElementById("event-prev").disabled = index === 0;

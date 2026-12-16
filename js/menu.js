@@ -39,6 +39,12 @@ document.querySelectorAll("[data-open]").forEach(function (button) {
     });
 });
 
+// a link like ukh.html?open=call-dialog opens that window when the page loads
+const openOnLoad = new URLSearchParams(location.search).get("open");
+if (openOnLoad && document.getElementById(openOnLoad) instanceof HTMLDialogElement) {
+    document.getElementById(openOnLoad).showModal();
+}
+
 document.querySelectorAll("dialog").forEach(function (dialog) {
     // × and Back/Cancel buttons close the window
     dialog.querySelectorAll(".dialog-close, .dialog-cancel").forEach(function (button) {

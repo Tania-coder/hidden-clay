@@ -39,7 +39,7 @@ const DA = {
     "Make · Grethe Scheuers Allé 5B": "Lav · Grethe Scheuers Allé 5B",
     "Paint · Studsgade 7": "Mal · Studsgade 7",
     "Buy · Badstuegade 4": "Køb · Badstuegade 4",
-    "Open in maps ↗": "Åbn i kort ↗",
+    "Open in maps": "Åbn i kort",
     "Route to UKH": "Rute til UKH",
     "Route to Creative Space": "Rute til Creative Space",
     "Route to Lertøj": "Rute til Lertøj",
