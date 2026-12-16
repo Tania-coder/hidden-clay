@@ -75,7 +75,7 @@ h1,
 h2 {
     font-family: var(--font-head);
     font-weight: 600;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     line-height: 1.05;
 }
 
@@ -457,7 +457,7 @@ strong {
     font-family: var(--font-head);
     font-size: 44px;
     font-weight: 600;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     text-decoration: none;
 }
 
@@ -481,7 +481,7 @@ main {
     align-items: center;
     gap: 12px;
     font-size: 96px;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.03em;
     line-height: 1;
 }
 
@@ -658,7 +658,7 @@ main {
     font-family: var(--font-head);
     font-size: 48px;
     font-weight: 600;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     line-height: 1;
 }
 
@@ -754,7 +754,7 @@ main {
     font-family: var(--font-head);
     font-size: 26px;
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1;
 }
 
@@ -1111,7 +1111,9 @@ main {
     font-family: var(--font-head);
     font-size: 13.6vw;
     font-weight: 600;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.01em;
+    /* no kerning, so L and A do not touch */
+    font-kerning: none;
     line-height: 0.75;
     text-align: center;
     white-space: nowrap;
@@ -1223,7 +1225,7 @@ dialog::backdrop {
     margin-top: -8px;
     font-family: var(--font-head);
     font-size: 32px;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     line-height: 1.05;
 }
 
@@ -1612,7 +1614,7 @@ dialog::backdrop {
     font-family: var(--font-head);
     font-size: 140px;
     font-weight: 600;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.04em;
     line-height: 1;
     text-align: center;
 }
@@ -1630,7 +1632,7 @@ dialog::backdrop {
     font-family: var(--font-head);
     font-size: 26px;
     font-weight: 500;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.15;
 }
 
@@ -1748,7 +1750,7 @@ dialog::backdrop {
     font-family: var(--font-head);
     font-size: 40px;
     font-weight: 600;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     line-height: 1;
 }
 
@@ -2255,7 +2257,7 @@ dialog::backdrop {
 
     .intro {
         padding-top: 56px;
-        padding-bottom: 56px;
+        padding-bottom: 48px;
     }
 
     .intro p {
@@ -2265,7 +2267,7 @@ dialog::backdrop {
     /* cards stack on top of each other while scrolling */
     .place-stack {
         gap: 64px;
-        padding-bottom: 64px;
+        padding-bottom: 32px;
     }
 
     .place-card {
