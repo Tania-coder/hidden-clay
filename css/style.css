@@ -1452,6 +1452,11 @@ dialog::backdrop {
     margin-bottom: 32px;
 }
 
+/* the paragraph version is only for phones */
+.overview-text {
+    display: none;
+}
+
 .photo-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1557,6 +1562,10 @@ dialog::backdrop {
 .price-list .icon {
     width: 16px;
     height: 16px;
+}
+/* link to another place, shown on phones only */
+.price-next {
+    display: none;
 }
 /* ---- Price tab end ---- */
 
@@ -1978,6 +1987,653 @@ dialog::backdrop {
 /* =========================================================
    Media queries
    ========================================================= */
+
+/* ---- Phone layout from the mobile Figma start ---- */
+/* only for screens under 768px, so tablet and desktop stay as they are */
+@media (max-width: 767px) {
+    :root {
+        --side: 16px;
+    }
+
+    .brand {
+        font-family: var(--font-head);
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    /* three thick lines, as in the mobile Figma */
+    .burger:not(.menu-close) {
+        margin-right: -8px;
+        background:
+            linear-gradient(currentColor, currentColor) center 12px / 28px 3px no-repeat,
+            linear-gradient(currentColor, currentColor) center 20px / 28px 3px no-repeat,
+            linear-gradient(currentColor, currentColor) center 29px / 28px 3px no-repeat;
+    }
+
+    .burger:not(.menu-close) .icon {
+        display: none;
+    }
+
+    /* hero band */
+    .hero {
+        padding: 40px 24px;
+    }
+
+    .hero h1 {
+        letter-spacing: -0.05em;
+    }
+
+    .hero-tagline {
+        font-size: 16px;
+        line-height: 1.35;
+    }
+
+    .intro {
+        padding: 40px 24px 16px;
+    }
+
+    .intro p {
+        margin-bottom: 16px;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    /* place cards: photo, name, text, facts, line, link on the right */
+    .place-stack {
+        gap: 12px;
+        padding-bottom: 40px;
+    }
+
+    .place-card {
+        gap: 12px;
+        padding: 16px 16px 20px;
+    }
+
+    .place-card img {
+        aspect-ratio: 325 / 262;
+    }
+
+    .place-card-text {
+        gap: 11px;
+    }
+
+    .place-card h2 {
+        font-size: 26px;
+        letter-spacing: -0.03em;
+    }
+
+    .place-card-text p {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .place-card-text .place-card-facts {
+        font-size: 12px;
+    }
+
+    .place-card-link {
+        margin-top: 0;
+        padding-top: 12px;
+        font-size: 15px;
+        text-align: right;
+    }
+
+    /* map: title on one line, small legend with names, short map */
+    #map {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .map-layout,
+    .map-side {
+        gap: 16px;
+    }
+
+    .map-side h2 {
+        font-size: 32px;
+    }
+
+    .map-side h2 br {
+        display: none;
+    }
+
+    .legend {
+        gap: 20px;
+    }
+
+    .legend-btn {
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    .legend-btn > span:last-child {
+        display: inline;
+    }
+
+    .legend .badge {
+        width: 22px;
+        height: 22px;
+    }
+
+    .legend .badge .icon {
+        width: 12px;
+        height: 12px;
+    }
+
+    .map {
+        height: 192px;
+    }
+
+    .map .leaflet-control-zoom {
+        display: none;
+    }
+
+    /* calendar: 3 days and a bit, swipe sideways */
+    .events {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .events h2 {
+        font-size: 32px;
+    }
+
+    .events-head {
+        margin: 0 0 16px;
+    }
+
+    .week-range {
+        margin-top: 24px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0;
+    }
+
+    .week-buttons {
+        display: none;
+    }
+
+    .week {
+        grid-auto-columns: 108px;
+        gap: 0;
+        margin-left: -4px;
+    }
+
+    .day {
+        gap: 6px;
+    }
+
+    .day-name {
+        padding-left: 4px;
+        font-size: 11px;
+    }
+
+    .day-slot {
+        gap: 8px;
+        padding: 4px;
+    }
+
+    .day-date {
+        margin-bottom: 0;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .day-date span {
+        font-size: 10px;
+    }
+
+    .event-btn img {
+        height: 124px;
+        margin-bottom: 4px;
+    }
+
+    .day.two-events .event-btn img {
+        height: 56px;
+    }
+
+    .event-btn .kicker {
+        font-size: 9px;
+    }
+
+    .event-btn strong {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .quiet-day {
+        min-height: 160px;
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .quiet-day strong {
+        font-size: 14px;
+    }
+
+    .dots {
+        margin-top: 16px;
+    }
+
+    /* film: photo on top, caption on the dark band under it */
+    .film {
+        align-items: flex-start;
+        height: 376px;
+        padding-top: 118px;
+    }
+
+    .film > img {
+        height: 300px;
+    }
+
+    .play-btn {
+        width: 64px;
+        height: 64px;
+    }
+
+    .play-btn .icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .film p {
+        bottom: 32px;
+        left: 0;
+        right: 0;
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    /* partners: one logo per slide */
+    .partners {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .partners h2 {
+        margin-bottom: 16px;
+        font-size: 32px;
+    }
+
+    .partner-list {
+        grid-auto-columns: 100%;
+        gap: 0;
+    }
+
+    .partner {
+        justify-self: center;
+        width: 256px;
+        height: 134px;
+        margin: 8px 0;
+        padding: 16px;
+    }
+
+    .partner img {
+        max-width: 140px;
+        max-height: 64px;
+    }
+
+    .partner p {
+        display: none;
+    }
+
+    .partners .dots {
+        margin-top: 20px;
+    }
+
+    /* footer: no lines, big name on two lines at the bottom */
+    .site-footer {
+        padding: 40px 0;
+    }
+
+    .footer-contacts > div {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .footer-contacts h3 {
+        margin-bottom: 8px;
+        font-size: 24px;
+    }
+
+    .footer-contacts li a {
+        padding: 4px 0;
+        font-size: 16px;
+    }
+
+    .footer-name {
+        margin-top: 48px;
+        font-size: 64px;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        white-space: normal;
+    }
+
+    /* place pages: photo with name + button, tab bar, content */
+    .place-hero .container {
+        flex-wrap: nowrap;
+        padding-bottom: 16px;
+    }
+
+    .place-hero h1 {
+        font-size: 48px;
+    }
+
+    .place-hero .btn {
+        border-color: var(--oxblood);
+        background: var(--oxblood);
+        color: var(--cream);
+    }
+
+    .tabs {
+        gap: 22px;
+    }
+
+    .tabs a {
+        padding: 17px 0;
+        font-size: 15px;
+    }
+
+    .tab-panel {
+        padding: 16px 0 24px;
+    }
+
+    .hook {
+        margin-bottom: 24px;
+        font-size: 32px;
+        line-height: 1;
+    }
+
+    .overview-facts {
+        display: none;
+    }
+
+    .overview-text {
+        display: block;
+        margin-bottom: 24px;
+        font-size: 18px;
+        line-height: 1.45;
+        text-align: justify;
+        hyphens: auto;
+    }
+
+    .photo-grid {
+        gap: 8px;
+    }
+
+    .photo-grid img {
+        aspect-ratio: 175 / 227;
+    }
+
+    .back-home {
+        padding-bottom: 16px;
+    }
+
+    /* How it works: one column, photo then step */
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .step-photo {
+        grid-column: auto;
+    }
+
+    .step-photo img {
+        height: 212px;
+    }
+
+    /* the second of two photos in a row is lower */
+    .step-photo + .step-photo img {
+        height: 146px;
+    }
+
+    .step {
+        gap: 8px;
+    }
+
+    .step h3 {
+        font-size: 20px;
+    }
+
+    .step p,
+    .good-to-know li {
+        font-size: 17px;
+    }
+
+    .good-to-know h3 {
+        font-size: 20px;
+    }
+
+    /* Price: taller rows */
+    .price {
+        gap: 24px;
+    }
+
+    .price h2 {
+        font-size: 32px;
+    }
+
+    .price-sub {
+        margin-top: 4px;
+        font-size: 17px;
+    }
+
+    .price-list h3 {
+        padding-bottom: 20px;
+    }
+
+    .price-list + .price-list {
+        margin-top: 12px;
+    }
+
+    .price-list li {
+        padding: 22px 0;
+        font-size: 18px;
+    }
+
+    .price-list .icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .price-next {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 24px;
+        color: var(--cocoa);
+        font-size: 18px;
+        text-decoration: none;
+    }
+
+    /* Visit info: tall rows, map, address and round icons in the centre */
+    .visit {
+        gap: 24px;
+    }
+
+    .hours th,
+    .hours td {
+        padding: 21px 0;
+    }
+
+    .hours th {
+        font-weight: 600;
+    }
+
+    .hours td {
+        font-size: 14px;
+    }
+
+    .visit .map .leaflet-control-zoom {
+        display: none;
+    }
+
+    .visit-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        margin-top: 24px;
+    }
+
+    .contact-icons {
+        justify-content: center;
+    }
+
+    /* Reviews: everything centred, quotes without quote marks */
+    .reviews {
+        gap: 24px;
+        text-align: center;
+    }
+
+    .reviews .panel-title {
+        margin-bottom: 0;
+        font-size: 32px;
+    }
+
+    .rating {
+        font-size: 128px;
+    }
+
+    .google-link {
+        margin-top: 24px;
+        font-size: 17px;
+    }
+
+    .quotes {
+        gap: 20px;
+        text-align: left;
+    }
+
+    .quotes .q {
+        display: none;
+    }
+
+    .quotes blockquote p {
+        font-size: 26px;
+    }
+
+    /* menu: EN / DA in cream on the dark menu */
+    .mobile-menu .nav-lang button {
+        color: var(--cream);
+        opacity: 0.6;
+    }
+
+    .mobile-menu .nav-lang button[aria-pressed="true"] {
+        opacity: 1;
+    }
+
+    /* event window: a sheet that comes up from the bottom */
+    .event-dialog[open] {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100% - 40px);
+        margin: auto 0 0;
+        padding: 38px 20px 20px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    /* small handle bar at the top of the sheet */
+    .event-dialog::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(122, 84, 64, 0.4);
+    }
+
+    .event-dialog > img {
+        height: 180px;
+    }
+
+    /* × sits in the title row */
+    .event-dialog .dialog-close {
+        top: 256px;
+        right: 9px;
+    }
+
+    .event-main {
+        align-items: stretch;
+        gap: 14px;
+        padding: 14px 0 0;
+    }
+
+    .event-main h3 {
+        margin-top: 0;
+        padding-right: 36px;
+    }
+
+    .event-main .tag {
+        align-self: flex-start;
+    }
+
+    .event-main .facts {
+        padding-bottom: 14px;
+    }
+
+    .event-main .btn-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .event-nav {
+        margin-top: 14px;
+        padding: 14px 0 0;
+    }
+
+    /* booking: photo on top, steps, content, button in the middle */
+    .booking {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .booking-photo {
+        display: block;
+        order: -1;
+        flex: none;
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .booking-top {
+        padding: 16px var(--side);
+    }
+
+    .booking-body {
+        flex: none;
+        padding: 16px var(--side);
+    }
+
+    .booking-body h2 {
+        margin-bottom: 16px;
+        font-size: 40px;
+    }
+
+    .chips {
+        justify-content: space-between;
+        gap: 0;
+        margin-bottom: 16px;
+    }
+
+    .booking-bottom {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 var(--side) 24px;
+    }
+
+    .booking-summary {
+        align-self: stretch;
+    }
+}
+/* ---- Phone layout from the mobile Figma end ---- */
+
 
 /* ---- Tablet (768px and up) start ---- */
 @media (min-width: 768px) {

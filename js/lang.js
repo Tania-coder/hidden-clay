@@ -3,6 +3,11 @@
 // Danish version in this list is swapped. The choice is saved in localStorage.
 
 const DA = {
+    // phone overview paragraphs
+    "Softer start · Creative Space": "Blødere start · Creative Space",
+    "Self-run. Everyone shares the tools and cleans up. Drop in, tables are first come, first served. Wheels need a booked slot. Kiln photos. Fired work is posted in the Facebook group.": "Selvkørende. Alle deler værktøjet og rydder op. Kig forbi, bordene er efter først til mølle. Drejeskiver kræver en booket tid. Ovnfotos. Brændte værker deles i Facebook-gruppen.",
+    "Latin Quarter. A cobbled street that almost feels like Paris. 59 seats. Come alone or bring the whole group. Outdoor tables. Paint in the sun on warm days.": "Latinerkvarteret. En brostensgade, der næsten føles som Paris. 59 pladser. Kom alene eller tag hele gruppen med. Udendørs borde. Mal i solen på varme dage.",
+    "Since 1972. Run by Aarhus ceramicists, who take turns at the counter. Handmade. Every piece comes from their own workshops. Latin Quarter. A short walk from Creative Space.": "Siden 1972. Drevet af aarhusianske keramikere, der skiftes ved disken. Håndlavet. Hvert stykke kommer fra deres egne værksteder. Latinerkvarteret. Kort gåtur fra Creative Space.",
     // header, menu, footer
     "Choose a place": "Vælg et sted",
     "Map": "Kort",
