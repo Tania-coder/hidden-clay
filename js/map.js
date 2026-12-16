@@ -167,10 +167,16 @@ if (homeMapBox) {
     }
 
     // the chosen place: big name, buttons and the 4 ways to get there
+    const mapSection = document.getElementById("map");
+
     function showRoute(key) {
         const sameBefore = chosen === key;
         chosen = key;
         const place = places[key];
+
+        // phones: the map opens full screen with the route card at the bottom
+        mapSection.classList.add("is-route");
+        document.body.classList.add("route-open");
 
         routePlace.textContent = place.name;
         routePlace.hidden = false;
@@ -193,6 +199,9 @@ if (homeMapBox) {
     // back to the map with all three places
     function hideRoute() {
         chosen = null;
+        mapSection.classList.remove("is-route");
+        document.body.classList.remove("route-open");
+        homeMap.invalidateSize();
         if (routeLine) {
             routeLine.remove();
         }

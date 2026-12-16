@@ -2631,6 +2631,73 @@ dialog::backdrop {
     .booking-summary {
         align-self: stretch;
     }
+
+    /* map with a chosen place: full screen, route card at the bottom */
+    body.route-open {
+        overflow: hidden;
+    }
+
+    #map.is-route {
+        position: fixed;
+        top: var(--nav-h);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 45;
+        padding: 0;
+        background: var(--cream);
+    }
+
+    #map.is-route .map-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        height: 100%;
+        padding: 0;
+    }
+
+    #map.is-route .map {
+        order: -1;
+        flex: 1;
+        height: auto;
+    }
+
+    #map.is-route .map-side {
+        position: relative;
+        z-index: 2;
+        gap: 12px;
+        margin-top: -20px;
+        padding: 24px 16px 12px;
+        border-radius: 20px 20px 0 0;
+        background: var(--cream);
+    }
+
+    /* small handle bar on the card */
+    #map.is-route .map-side::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        width: 40px;
+        height: 4px;
+        margin-left: -20px;
+        border-radius: 2px;
+        background: rgba(122, 84, 64, 0.4);
+    }
+
+    #map.is-route .map-side h2,
+    #map.is-route .legend {
+        display: none;
+    }
+
+    #map.is-route .route-place {
+        font-size: 32px;
+    }
+
+    #map.is-route .route-modes {
+        padding: 0 16px 24px;
+        background: var(--cream);
+    }
 }
 /* ---- Phone layout from the mobile Figma end ---- */
 
