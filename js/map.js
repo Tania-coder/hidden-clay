@@ -10,6 +10,7 @@ const places = {
         lat: 56.15914,
         lng: 10.18650,
         icon: "amphora",
+        label: "left",
         routes: { walk: ["25 min", "1.9 km"], bike: ["12 min", "2.0 km"], bus: ["15 min", "2.0 km"], car: ["8 min", "2.0 km"] }
     },
     cs: {
@@ -19,6 +20,7 @@ const places = {
         lat: 56.15935,
         lng: 10.20980,
         icon: "paintbrush",
+        label: "right",
         routes: { walk: ["16 min", "1.2 km"], bike: ["8 min", "1.4 km"], bus: ["10 min", "1.6 km"], car: ["7 min", "1.6 km"] }
     },
     lertoj: {
@@ -28,6 +30,7 @@ const places = {
         lat: 56.15790,
         lng: 10.20793,
         icon: "coffee",
+        label: "left",
         routes: { walk: ["13 min", "1.0 km"], bike: ["8 min", "1.2 km"], bus: ["10 min", "2.5 km"], car: ["10 min", "2.5 km"] }
     }
 };
@@ -85,8 +88,8 @@ if (homeMapBox) {
         if (window.innerWidth >= 768) {
             marker.bindTooltip(labelText(place), {
                 permanent: true,
-                direction: "left",
-                offset: [-20, 0],
+                direction: place.label,
+                offset: place.label === "left" ? [-20, 0] : [20, 0],
                 className: "map-label"
             });
         }
@@ -96,7 +99,7 @@ if (homeMapBox) {
         markers[key] = marker;
         bounds.push([place.lat, place.lng]);
     }
-    homeMap.fitBounds(bounds, { paddingTopLeft: [260, 60], paddingBottomRight: [60, 60] });
+    homeMap.fitBounds(bounds, { paddingTopLeft: [260, 60], paddingBottomRight: [220, 60] });
 
     const routePlace = document.getElementById("route-place");
     const routeActions = document.getElementById("route-actions");
@@ -120,7 +123,7 @@ if (homeMapBox) {
         // a straight line first, so something is shown at once
         routeLine = L.polyline([[start.lat, start.lng], [place.lat, place.lng]], { className: "route-line is-loading" }).addTo(homeMap);
         startPin.addTo(homeMap).bindTooltip(t("You are here"), { permanent: true, direction: "right", offset: [10, 0], className: "start-label" });
-        homeMap.fitBounds([[start.lat, start.lng], [place.lat, place.lng]], { padding: [80, 80] });
+        homeMap.fitBounds([[start.lat, start.lng], [place.lat, place.lng]], { padding: [160, 50] });
 
         const url = "https://routing.openstreetmap.de/" + profiles[mode] + "/route/v1/driving/" +
             start.lng + "," + start.lat + ";" + place.lng + "," + place.lat + "?overview=full&geometries=geojson";
@@ -138,7 +141,7 @@ if (homeMapBox) {
                 });
                 routeLine.remove();
                 routeLine = L.polyline(points, { className: "route-line" }).addTo(homeMap);
-                homeMap.fitBounds(routeLine.getBounds(), { padding: [80, 80] });
+                homeMap.fitBounds(routeLine.getBounds(), { padding: [160, 50] });
             })
             .catch(function () {
                 // no internet or the service is down: the straight line stays
@@ -174,6 +177,7 @@ if (homeMapBox) {
         routeActions.hidden = false;
         routeModes.hidden = false;
         showModes(key);
+        homeMap.invalidateSize();
         if (!sameBefore) {
             drawRoute(key, chosenMode);
         }
@@ -193,7 +197,7 @@ if (homeMapBox) {
             routeLine.remove();
         }
         startPin.remove();
-        homeMap.fitBounds(bounds, { paddingTopLeft: [260, 60], paddingBottomRight: [60, 60] });
+        homeMap.fitBounds(bounds, { paddingTopLeft: [260, 60], paddingBottomRight: [220, 60] });
         routePlace.hidden = true;
         routeActions.hidden = true;
         routeModes.hidden = true;

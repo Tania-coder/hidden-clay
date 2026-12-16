@@ -2316,8 +2316,18 @@ dialog::backdrop {
         font-size: 20px;
     }
 
+    /* the whole map block fits in one screen under the header */
+    #map {
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
     .map {
-        height: 540px;
+        height: clamp(300px, calc(100vh - var(--nav-h) - 64px - 132px), 540px);
+    }
+
+    .map-layout {
+        row-gap: 16px;
     }
 
     .map-side {
@@ -2336,6 +2346,7 @@ dialog::backdrop {
     }
 
     .route-modes button {
+        height: 116px;
         padding: 16px 20px;
     }
 
