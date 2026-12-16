@@ -180,17 +180,22 @@ function showWeek() {
 
         const column = document.createElement("div");
         column.className = "day" + (dayEvents.length > 1 ? " two-events" : "");
-        column.innerHTML = '<p class="day-name">' + shortDay(day) + "</p>" +
-            '<p class="day-date">' + String(day.getDate()).padStart(2, "0") +
+        column.innerHTML = '<p class="day-name">' + shortDay(day) + "</p>";
+
+        // date + events sit on one slot that turns light on hover (as in Figma)
+        const slot = document.createElement("div");
+        slot.className = "day-slot";
+        slot.innerHTML = '<p class="day-date">' + String(day.getDate()).padStart(2, "0") +
             (sameDay(day, today) ? " <span>" + t("Today") + "</span>" : "") + "</p>";
 
         if (dayEvents.length > 0) {
             dayEvents.forEach(function (event) {
-                column.appendChild(eventButton(event));
+                slot.appendChild(eventButton(event));
             });
         } else {
-            column.appendChild(quietDay(day));
+            slot.appendChild(quietDay(day));
         }
+        column.appendChild(slot);
         weekBox.appendChild(column);
     }
 

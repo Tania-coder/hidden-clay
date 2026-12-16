@@ -860,6 +860,34 @@ main {
     font-size: 14px;
 }
 
+/* date + events: turns light on hover, like the place cards */
+.day-slot {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.day-slot:hover {
+    background: var(--sand);
+    color: var(--cocoa);
+}
+
+.day-slot:hover .event-btn,
+.day-slot:hover .quiet-day button {
+    color: var(--cocoa);
+}
+
+.day-slot:hover .event-btn .kicker {
+    color: var(--oxblood);
+}
+
+.day-slot:hover .quiet-day {
+    border-color: rgba(42, 18, 10, 0.4);
+}
+
 .day-date {
     display: flex;
     align-items: baseline;
@@ -896,7 +924,9 @@ main {
 }
 
 .event-btn .kicker {
+    color: var(--tan);
     font-size: 11px;
+    transition: color 0.3s;
 }
 
 .event-btn strong {
