@@ -1113,7 +1113,7 @@ main {
 .footer-name {
     margin-top: 56px;
     font-family: var(--font-head);
-    font-size: 14.5vw;
+    font-size: 13.6vw;
     font-weight: 600;
     letter-spacing: -0.04em;
     line-height: 0.75;
@@ -2387,7 +2387,7 @@ dialog::backdrop {
     }
 
     .footer-name {
-        font-size: 14.5vw;
+        font-size: 13.6vw;
     }
 
     .tab-bar .container {
