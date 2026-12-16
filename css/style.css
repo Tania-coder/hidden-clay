@@ -1062,6 +1062,9 @@ main {
 
 /* ---- Footer start ---- */
 .site-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     padding: 64px 0 24px;
     background: var(--footer);
     color: var(--cream);
@@ -1074,10 +1077,17 @@ main {
     text-align: center;
 }
 
+/* thin line above each place */
+.footer-contacts > div {
+    padding-top: 24px;
+    border-top: 1px solid var(--cream);
+}
+
 .footer-contacts h3 {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     font-family: var(--font-head);
-    font-size: 22px;
+    font-size: 24px;
+    font-weight: 600;
     letter-spacing: -0.02em;
 }
 
@@ -1085,27 +1095,28 @@ main {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 4px 0;
-    color: var(--tan);
+    padding: 5px 0;
+    color: var(--cream);
     text-decoration: none;
 }
 
 .footer-contacts li a:hover {
-    color: var(--cream);
+    text-decoration: underline;
 }
 
 .footer-contacts .icon {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
 }
 
+/* big name at the very bottom */
 .footer-name {
     margin-top: 56px;
     font-family: var(--font-head);
     font-size: 15.5vw;
     font-weight: 600;
-    letter-spacing: -0.05em;
-    line-height: 0.8;
+    letter-spacing: -0.04em;
+    line-height: 0.75;
     text-align: center;
     white-space: nowrap;
 }
@@ -2021,6 +2032,7 @@ dialog::backdrop {
 
     .footer-contacts {
         grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
     }
 
     .place-hero {
@@ -2364,6 +2376,7 @@ dialog::backdrop {
         bottom: 0;
         z-index: 0;
         height: 650px;
+        padding: 136px 0 56px;
     }
 
     .has-reveal main {
